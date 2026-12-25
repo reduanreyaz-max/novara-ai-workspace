@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix16-pilot-mode">
+<meta name="novara-version" content="20261225fix17-designs">
 <link rel="icon" id="faviconLink" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" id="touchIconLink" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -434,6 +434,59 @@ body:not(.bw) #ghostBtn{background:radial-gradient(circle at 35% 30%,var(--vio3)
 body:not(.bw) #connectEdge{background:linear-gradient(180deg,rgba(var(--acc),.4),rgba(0,0,0,.88));color:var(--vio3);border-color:rgba(var(--acc),.55);box-shadow:4px 0 18px rgba(var(--acc),.3)}
 body:not(.bw) .pill{border-color:rgba(var(--acc),.5);color:var(--vio3)}
 body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--acc))}
+
+/* fix17: 3 selectable home designs (1 maroon glass, 2 emerald minimal, 3 purple bento default) */
+body{--dacc:#a855f7;--dacc2:#f59e0b}
+body[data-design="1"]{--dacc:#e11d48;--dacc2:#f59e0b}
+body[data-design="2"]{--dacc:#10b981;--dacc2:#34d399}
+body[data-design="3"]{--dacc:#a855f7;--dacc2:#f59e0b}
+.designpick{display:flex;gap:8px;margin-top:12px}
+.designpick button{flex:1;padding:10px 4px;border-radius:999px;border:1.5px solid var(--line);background:rgba(0,0,0,.35);color:var(--mut);font-weight:800;font-size:13px;cursor:pointer}
+.designpick button.on{border-color:var(--dacc);color:#fff;background:var(--dacc)}
+body.bw .designpick button{background:#fff;color:#333}
+body.bw .designpick button.on{background:#111;color:#fff;border-color:#111}
+.dswatch{height:52px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(255,255,255,.2)}
+.dhero{margin-top:14px;padding:22px;display:flex;gap:16px;align-items:center;border-radius:28px;overflow:hidden}
+body:not(.bw) .dhero{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border-color:rgba(255,255,255,.16)}
+.dhero-txt{flex:1;min-width:0}
+.dhero-txt h2{font-size:clamp(24px,6.2vw,34px);line-height:1.3;font-weight:800}
+.dhero-txt p{color:var(--mut);margin-top:9px;font-size:15.5px;line-height:1.55}
+.dcta{margin-top:16px;padding:12px 24px;border-radius:999px;background:var(--dacc);color:#fff;font-weight:800;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer;border:0}
+.dchar{flex:0 0 132px;width:132px;height:132px;border-radius:50%;overflow:hidden;border:3px solid var(--dacc2);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.dchar img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block}
+body[data-design="1"] .dhero{flex-direction:column;text-align:center;padding:26px 22px}
+body[data-design="1"] .dchar{order:-1;flex-basis:168px;width:168px;height:168px;border-color:var(--dacc);box-shadow:0 0 0 6px rgba(0,0,0,.3),0 0 0 8px var(--dacc2),0 18px 40px rgba(0,0,0,.55)}
+body[data-design="2"] .dchar{order:-1;flex-basis:112px;width:112px;height:112px;border-color:var(--dacc)}
+body[data-design="2"] .dcta{background:transparent;border:1.5px solid var(--dacc);color:var(--vio3);box-shadow:none;padding:9px 18px}
+.dtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.dtile{display:none;align-items:center;gap:12px;text-align:left;padding:18px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.025));color:var(--txt);transition:.2s;min-height:92px;cursor:pointer;font:inherit}
+.dtile:hover{transform:translateY(-2px);border-color:var(--dacc)}
+.dtile .dic{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--dacc);color:#fff;font-size:17px}
+.dtile b{display:block;font-size:17px}
+.dtile small{color:var(--mut);font-size:12.5px;display:block;margin-top:3px;line-height:1.4}
+.dtile .chev{margin-left:auto;color:var(--dacc);font-size:22px;display:none}
+body[data-design="1"] .dtile[data-tile="memory"],body[data-design="1"] .dtile[data-tile="chat"],body[data-design="1"] .dtile[data-tile="soul"],body[data-design="1"] .dtile[data-tile="settings"]{display:flex}
+body[data-design="3"] .dtile[data-tile="memory"],body[data-design="3"] .dtile[data-tile="tasks"],body[data-design="3"] .dtile[data-tile="chat"],body[data-design="3"] .dtile[data-tile="connect"]{display:flex}
+body[data-design="3"] .dtile[data-tile="tasks"] .dic{background:#f59e0b}
+body[data-design="3"] .dtile[data-tile="chat"] .dic{background:#10b981}
+body[data-design="3"] .dtile[data-tile="connect"] .dic{background:#0ea5e9}
+body[data-design="2"] .dtiles{display:flex;flex-direction:column}
+body[data-design="2"] .dtile[data-tile="chat"],body[data-design="2"] .dtile[data-tile="memory"],body[data-design="2"] .dtile[data-tile="voice"],body[data-design="2"] .dtile[data-tile="connect"],body[data-design="2"] .dtile[data-tile="settings"]{display:flex;min-height:76px;padding:16px 20px}
+body[data-design="2"] .dtile[data-tile="chat"]{order:1}body[data-design="2"] .dtile[data-tile="memory"]{order:2}
+body[data-design="2"] .dtile[data-tile="voice"]{order:3}body[data-design="2"] .dtile[data-tile="connect"]{order:4}
+body[data-design="2"] .dtile[data-tile="settings"]{order:5}
+body[data-design="2"] .dtile .dic{background:transparent;font-size:20px;color:var(--txt)}
+body[data-design="2"] .dtile .chev{display:block}
+.dpilot{display:none;width:100%;text-align:left;margin-top:12px;padding:20px;border-radius:24px;border:1.5px solid var(--dacc);background:linear-gradient(140deg,rgba(168,85,247,.30),rgba(0,0,0,.35));color:var(--txt);cursor:pointer;font:inherit}
+body[data-design="3"] .dpilot{display:block}
+.dpilot b{font-size:19px;display:block}
+.dpilot small{color:var(--mut);display:block;margin-top:5px;font-size:13.5px;line-height:1.5}
+body.bw .dhero,body.bw .dtile,body.bw .dpilot{background:#fff;border-color:rgba(0,0,0,.18);color:#111}
+nav.bottom{background:transparent;border-top:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.navin{background:rgba(8,4,18,.94);border:1.5px solid var(--dacc);border-radius:30px;padding:6px 8px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+body.bw .navin{background:#fff;border-color:#111}
+body:not(.bw) .micbtn{background:radial-gradient(circle at 35% 35%,#fff,var(--dacc) 55%,rgba(0,0,0,.55));border-color:rgba(255,255,255,.75);box-shadow:0 0 30px var(--dacc)}
+@media(max-width:420px){.dchar{flex-basis:112px;width:112px;height:112px}.dhero{padding:18px}.dtile{padding:15px 13px}.dtile b{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -452,6 +505,27 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
 <!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="hud-status"><span class="pill"><i></i><span id="sysPill">SYSTEM ACTIVE</span></span><span class="ver">NextGen · V2</span></div>
+  <div class="card dhero">
+    <div class="dhero-txt"><h2 id="dheroTitle">আসসালামু আলাইকুম স্যার</h2>
+      <p id="dheroSub">Nova আপনার কাজের জন্য তৈরি</p>
+      <button class="dcta" id="dheroCta" onclick="startVoice()">কথা বলুন</button></div>
+    <div class="dchar"><img id="bentoCharImg" alt="Nova character"></div>
+  </div>
+  <div class="dtiles">
+    <button class="dtile" data-tile="memory" onclick="go('history')"><span class="dic">✦</span><span><b>Memory</b><small>স্মৃতি দেখুন</small></span><span class="chev">›</span></button>
+    <button class="dtile" data-tile="tasks" onclick="document.getElementById('todayTasks').scrollIntoView({behavior:'smooth'})"><span class="dic">✦</span><span><b>Tasks</b><small>আজকের কাজ</small></span><span class="chev">›</span></button>
+    <button class="dtile" data-tile="chat" onclick="go('chat')"><span class="dic">✦</span><span><b>Chat</b><small>সংযুক্ত আছে</small></span><span class="chev">›</span></button>
+    <button class="dtile" data-tile="connect" onclick="go('connect')"><span class="dic">✦</span><span><b>Connect</b><small>৮টা সার্ভিস</small></span><span class="chev">›</span></button>
+    <button class="dtile" data-tile="soul" onclick="goSoul()"><span class="dic">✦</span><span><b>Soul</b><small>ব্যক্তিত্ব</small></span><span class="chev">›</span></button>
+    <button class="dtile" data-tile="settings" onclick="go('settings')"><span class="dic">✦</span><span><b>Settings</b><small>থিম ও ক্যারেক্টার</small></span><span class="chev">›</span></button>
+    <button class="dtile" data-tile="voice" onclick="startVoice()"><span class="dic">●</span><span><b>Voice</b><small>বাংলা ভয়েস কমান্ড</small></span><span class="chev">›</span></button>
+  </div>
+  <button class="dpilot" onclick="go('pilot')"><b>Pilot Mode</b><small>বললেই সাইট খুলে কাজ শুরু — APK-তে Accessibility অনুমতি দিলে চালু হবে</small></button>
+  <div class="designpick" aria-label="হোম ডিজাইন বেছে নিন">
+    <button type="button" id="designHome1" onclick="setDesign(1)">ডিজাইন ১ · মেরুন</button>
+    <button type="button" id="designHome2" onclick="setDesign(2)">ডিজাইন ২ · সবুজ</button>
+    <button type="button" id="designHome3" onclick="setDesign(3)">ডিজাইন ৩ · বেগুনি</button>
+  </div>
   <div class="card transcript" onclick="go('chat')" role="button" aria-label="Open chat">
     <h3>🎙️ TRANSCRIPT · শেষ কথা</h3>
     <div class="tline"><b>You</b><span id="transcriptYou">এখনো কিছু বলেননি — Mic চাপ দিয়ে বলুন স্যার 🌸</span></div>
@@ -522,7 +596,7 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
     <button class="tile" onclick="go('settings')"><span class="tic">文A</span><b>Language</b><small>বাংলা / English</small></button>
   </div>
 
-  <div class="card panel" style="margin-top:14px"><h3>✅ Today Tasks · আজকের কাজ</h3>
+  <div class="card panel" id="todayTasks" style="margin-top:14px;scroll-margin-top:90px"><h3>✅ Today Tasks · আজকের কাজ</h3>
     <p class="psub">নিজের কাজ লিখুন, টিক দিন, বদলান — শুধু এই ফোনেই সেভ থাকে।</p>
     <div id="taskList"></div>
     <form onsubmit="return addTask(event)" style="display:flex;gap:10px;margin-top:12px">
@@ -615,7 +689,7 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
       </div>
     </div>
   </div>
-  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix16-pilot-mode · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix16-pilot-mode যোগ করে খুলুন।</small></footer>
+  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix17-designs · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix17-designs যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -711,6 +785,11 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
   <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div><button class="connectbig" onclick="connectOpenRouter()">🔑 Connect OpenRouter API Key<small>১) Key নিন ২) নিচে Paste করুন ৩) Save → Test</small></button>
   <button class="connectbig" onclick="go('pilot')">✋ Pilot Mode — ফোন সহায়তা সেটআপ<small>APK-তে Accessibility অনুমতি দিলেই চালু হবে · এখন ওয়েবসাইট ফোন নিয়ন্ত্রণ করে না</small></button>
   <div class="card panel"><h3>🎨 Interface ও Nova Character</h3><p class="psub">কালার বা সাদা-কালো interface বেছে নিন, আর পছন্দের Nova character সিলেক্ট করুন। পছন্দ এই ফোনেই সেভ থাকবে।</p>
+    <p class="psub" style="margin:0"><b>হোম ডিজাইন বেছে নিন</b> — ৩টা ডিজাইনই আছে, যেটা পছন্দ সেটাই চলবে। ডিফল্ট ডিজাইন ৩ বেগুনি বেন্টো।</p>
+    <div class="themepick" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:14px">
+    <button type="button" id="designSet1" onclick="setDesign(1)"><span class="dswatch" style="display:block;background:linear-gradient(150deg,#3b0714,#e11d48)"></span>ডিজাইন ১<small>মেরুন গ্লাস</small></button>
+    <button type="button" id="designSet2" onclick="setDesign(2)"><span class="dswatch" style="display:block;background:linear-gradient(150deg,#022c22,#10b981)"></span>ডিজাইন ২<small>সবুজ মিনিমাল</small></button>
+    <button type="button" id="designSet3" onclick="setDesign(3)"><span class="dswatch" style="display:block;background:linear-gradient(150deg,#2e1065,#a855f7)"></span>ডিজাইন ৩<small>বেগুনি বেন্টো</small></button></div>
     <div class="themepick"><button type="button" id="themeColor" onclick="setTheme('color')">🌈 কালার Interface<small>Purple · Neon HUD</small></button>
     <button type="button" id="themeBW" onclick="setTheme('bw')">⬛⬜ সাদা-কালো Interface<small>Black &amp; White</small></button></div>
     <p class="psub" style="margin:14px 0 0"><b>লোগো বেছে নিন</b> — যার যেটা পছন্দ, সেটাই ব্যবহার করতে পারবেন।</p>
@@ -869,7 +948,7 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
   </div>
 </div>
 <div id="toast"></div>
-<script src="assets.js?v=20261225fix16-pilot-mode"></script>
+<script src="assets.js?v=20261225fix17-designs"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -902,7 +981,7 @@ const SOON=[
 ];
 function seed(){return{
  user:{name:"Reduan",email:"",signedIn:false},
- model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",character:"maroon",theme:"color",logoStyle:"color",autosave:true,notif:false,lang:"bn",
+ model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",character:"purple",design:3,theme:"color",logoStyle:"color",autosave:true,notif:false,lang:"bn",
  projects:[
   {id:"p1",name:"NextGen Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
   {id:"p2",name:"Madrasa Website",desc:"Hamius Sunnah International Madrasa",progress:45,updated:Date.now()-86400000,thumb:"t2"},
@@ -1234,7 +1313,9 @@ function renderAdmin(){
 
 const CHARACTERS={maroon:{name:"মেরুন Nova"},purple:{name:"বেগুনি Nova"},emerald:{name:"সবুজ Nova"},gold:{name:"সোনালি Nova"}};
 function applyLook(){
- if(!CHARACTERS[S.character])S.character="maroon";
+ if(![1,2,3].includes(S.design)){S.design=3;S.character="purple"}
+ document.body.dataset.design=S.design;
+ if(!CHARACTERS[S.character])S.character="purple";
  if(S.theme!=="bw")S.theme="color";
  document.body.classList.toggle("bw",S.theme==="bw");document.body.dataset.character=S.character;window.__accRGB={maroon:"225,29,72",purple:"147,51,234",emerald:"0,230,150",gold:"245,158,11"}[S.character];window.__acc2RGB={maroon:"245,158,11",purple:"236,72,153",emerald:"0,212,255",gold:"225,29,72"}[S.character];const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content={maroon:"#0d0206",purple:"#0a0214",emerald:"#020806",gold:"#0d0801"}[S.character];
  if(!["color","white","black"].includes(S.logoStyle))S.logoStyle="color";
@@ -1244,6 +1325,10 @@ function applyLook(){
  ["faviconLink","touchIconLink"].forEach(id=>{const el=$(id);if(el)el.href=logoFile});
  [["logoColor","color"],["logoWhite","white"],["logoBlack","black"]].forEach(([id,v])=>{const el=$(id);if(el){el.classList.toggle("on",S.logoStyle===v);el.setAttribute("aria-pressed",S.logoStyle===v)}});
  const ci=$("novaCharImg");if(ci&&window.NOVARA_ASSETS?.characters?.[S.character])ci.src=window.NOVARA_ASSETS.characters[S.character];
+ const bi=$("bentoCharImg");if(bi&&window.NOVARA_ASSETS?.characters?.[S.character])bi.src=window.NOVARA_ASSETS.characters[S.character];
+ const DH={1:["আসসালামু আলাইকুম, স্যার","আজ কী কাজ করবো বলুন","কথা বলুন"],2:["Nova","শুনছি স্যার, বলুন","● Listening ready"],3:["আসসালামু আলাইকুম স্যার","Nova আপনার কাজের জন্য তৈরি","কথা বলুন"]}[S.design];
+ if($("dheroTitle")){$("dheroTitle").textContent=DH[0];$("dheroSub").textContent=DH[1];$("dheroCta").textContent=DH[2]}
+ [1,2,3].forEach(n=>{["designHome","designSet"].forEach(pf=>{const el=$(pf+n);if(el){el.classList.toggle("on",S.design===n);el.setAttribute("aria-pressed",S.design===n)}})});
  const html=Object.entries(CHARACTERS).map(([id,c])=>`<button type="button" class="${S.character===id?"on":""}" onclick="setCharacter('${id}')" aria-pressed="${S.character===id}"><img class="thumb" alt="" src="${window.NOVARA_ASSETS?.characters?.[id]||""}">${c.name}</button>`).join("");
  ["charPickHome","charPickSettings"].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
  const tc=$("themeColor"),tb=$("themeBW");if(tc)tc.classList.toggle("on",S.theme==="color");if(tb)tb.classList.toggle("on",S.theme==="bw");
@@ -1251,6 +1336,7 @@ function applyLook(){
 document.addEventListener("pointermove",e=>{const st=document.querySelector(".avatar-stage");if(!st)return;const r=st.getBoundingClientRect();if(e.clientY<r.top-80||e.clientY>r.bottom+80)return;const x=((e.clientX-r.left)/r.width-.5)*10,y=((e.clientY-r.top)/r.height-.5)*7;st.style.setProperty("--px",x.toFixed(1)+"px");st.style.setProperty("--py",y.toFixed(1)+"px")},{passive:true});
 function setCharacter(id){S.character=id;save();applyLook();toast("Nova character: "+CHARACTERS[id].name)}
 function setLogoStyle(v){S.logoStyle=v;save();applyLook();toast(v==="white"?"সাদা লোগো চালু":v==="black"?"কালো লোগো চালু":"কালার লোগো চালু")}
+function setDesign(n){S.design=n;S.character={1:"maroon",2:"emerald",3:"purple"}[n];save();applyLook();toast({1:"ডিজাইন ১ মেরুন গ্লাস চালু",2:"ডিজাইন ২ সবুজ মিনিমাল চালু",3:"ডিজাইন ৩ বেগুনি বেন্টো চালু"}[n])}
 function setTheme(t){S.theme=t;save();applyLook();toast(t==="bw"?"সাদা-কালো interface চালু":"কালার interface চালু")}
 function renderSettings(){applyLook();
  if(document.activeElement!==$("setName"))$("setName").value=S.user.name||"";

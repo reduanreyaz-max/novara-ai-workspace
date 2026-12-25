@@ -17,6 +17,10 @@ voice companion home and a floating ghost assistant (inside the website only).
   (Bengali/English) where the browser supports it; spoken-reply (TTS) toggle, Male/Female voice preset buttons
   (female prefers a female-named device voice, otherwise raises pitch;
   the site can only use voices already on the device/browser).
+- **3 selectable home designs** — Design 1 maroon glass, Design 2 emerald
+  minimal, Design 3 purple bento (**default**). Pick from the home design
+  pills or Settings → Interface; choice saved on device. Selecting a design
+  also selects its matching Nova character; character can be changed after.
 - **Archer-style home** — transcript panel (last You/Nova), Memory/Chat/Soul/
   Settings side nodes connected to the particle core, READY/LISTENING/
   THINKING/SPEAKING state pill with Stop button, editable Today Tasks
