@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix15-character-theme">
+<meta name="novara-version" content="20261225fix16-pilot-mode">
 <link rel="icon" id="faviconLink" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" id="touchIconLink" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -615,7 +615,7 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
       </div>
     </div>
   </div>
-  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix13-logo-options · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix13-logo-options যোগ করে খুলুন।</small></footer>
+  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix16-pilot-mode · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix16-pilot-mode যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -709,6 +709,7 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
 <!-- ============ SETTINGS ============ -->
 <section class="view" id="view-settings">
   <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div><button class="connectbig" onclick="connectOpenRouter()">🔑 Connect OpenRouter API Key<small>১) Key নিন ২) নিচে Paste করুন ৩) Save → Test</small></button>
+  <button class="connectbig" onclick="go('pilot')">✋ Pilot Mode — ফোন সহায়তা সেটআপ<small>APK-তে Accessibility অনুমতি দিলেই চালু হবে · এখন ওয়েবসাইট ফোন নিয়ন্ত্রণ করে না</small></button>
   <div class="card panel"><h3>🎨 Interface ও Nova Character</h3><p class="psub">কালার বা সাদা-কালো interface বেছে নিন, আর পছন্দের Nova character সিলেক্ট করুন। পছন্দ এই ফোনেই সেভ থাকবে।</p>
     <div class="themepick"><button type="button" id="themeColor" onclick="setTheme('color')">🌈 কালার Interface<small>Purple · Neon HUD</small></button>
     <button type="button" id="themeBW" onclick="setTheme('bw')">⬛⬜ সাদা-কালো Interface<small>Black &amp; White</small></button></div>
@@ -805,10 +806,26 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
 <details><summary>Setup guide দেখুন</summary><ol><li>Official API/OAuth দিয়ে connect করতে হবে (backend লাগবে)।</li><li>কোন permission দেওয়া হচ্ছে তা দেখে আপনি approve করবেন।</li><li>Connect হলেও পাঠানো/পোস্ট/পরিবর্তনের আগে প্রতিবার আপনার অনুমোদন লাগবে।</li></ol></details></div>
 </div>
 </section>
+<section class="view" id="view-pilot">
+  <div class="vhead"><h2>Pilot <span>Mode</span></h2><p>ভবিষ্যৎ APK-র জন্য ফোন-সহায়তার সেটআপ। এখন ওয়েবসাইটে শুধু পরিকল্পনা ও অনুমতির ব্যাখ্যা আছে।</p></div>
+  <div class="notice"><b>সত্যি কথা:</b> এই ওয়েবসাইট এখন আপনার ফোন নিয়ন্ত্রণ করতে পারে না। APK তৈরি হলে Android Accessibility permission আপনি নিজে চালু করলেই Pilot Mode কাজ শুরু করতে পারবে ইনশাআল্লাহ।</div>
+  <div class="card panel"><h3>🛡️ Accessibility permission কেন লাগবে?</h3>
+  <p class="psub">APK-কে অন্য অ্যাপের স্ক্রিনের বাটন/লেখা বুঝতে এবং আপনার অনুমোদিত কাজ করতে Android-এর Accessibility Service অনুমতি লাগবে। অনুমতি ছাড়া কোনো অ্যাপ খোলা, ক্লিক বা টাইপ হবে না। আপনি যেকোনো সময় ফোনের Settings থেকে অনুমতি বন্ধ করতে পারবেন।</p>
+  <ol class="keysteps"><li>APK ইনস্টল করুন</li><li>NextGen AI → Pilot Mode খুলুন</li><li>“Accessibility চালু করুন” বাটনে চাপ দিন</li><li>Android Settings-এ NextGen AI বেছে Allow/On করুন</li><li>ফিরে এসে ছোট একটি test কাজ দিয়ে যাচাই করুন</li></ol>
+  <button class="btn ghost sm" onclick="toast('APK তৈরি হলে এই বাটন Android Accessibility Settings খুলবে ইনশাআল্লাহ')">Accessibility চালু করুন (APK-তে)</button></div>
+  <div class="card panel"><h3>✋ পরিকল্পিত কাজ — প্রতিবার আপনার অনুমোদনে</h3>
+  <p class="psub">✅ অ্যাপ খোলা &nbsp;·&nbsp; ✅ বাটনে ক্লিক &nbsp;·&nbsp; ✅ লেখা টাইপ &nbsp;·&nbsp; ✅ স্ক্রল ও ফিরে যাওয়া</p>
+  <p class="psub"><b>নিয়ম:</b> কাজ শুরুর আগে Nova কী করবে তা দেখাবে। আপনি “হ্যাঁ, করুন” বললেই শুরু হবে। মেসেজ পাঠানো, call, টাকা/পেমেন্ট, পোস্ট বা delete-এর আগে আলাদা করে আবার অনুমোদন লাগবে। Password, OTP বা PIN কখনো পড়া/টাইপ করা হবে না।</p></div>
+  <div class="card panel"><h3>■ Safety Stop</h3>
+  <p class="psub">Pilot চলার সময় বড় লাল <b>STOP</b> বাটন সবসময় দেখা যাবে। STOP চাপলেই সঙ্গে সঙ্গে সব কাজ থামবে। ভুল স্ক্রিন, অনুমতি বন্ধ, বা আপনি ফোন হাতে নিলেও Pilot থেমে যাবে।</p>
+  <button class="btn danger sm" onclick="toast('Pilot এখন চালু নেই — ওয়েবসাইট ফোন নিয়ন্ত্রণ করে না')">■ STOP (এখন বন্ধ আছে)</button></div>
+  <div class="card panel"><h3>বর্তমান অবস্থা</h3><p class="psub"><span class="badge soon">APK SETUP READY</span> &nbsp; ওয়েবসাইট: ফোন নিয়ন্ত্রণ বন্ধ · APK: Accessibility permission দিলে চালু হবে</p>
+  <div class="rowbtns"><button class="btn ghost sm" onclick="go('settings')">Settings-এ ফিরুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button></div></div>
+</section>
 <section class="view" id="view-updates">
   <div class="vhead"><h2>Updates &amp; <span>Modules</span></h2><p>NextGen AI-এর নতুন সুবিধা আর আসন্ন মডিউল। যা চালু আছে তা সত্যি, যা আসেনি তা Coming Soon লেখা।</p></div>
   <div class="card panel"><h3>এখন চালু ✓</h3><p class="psub">Avatar Command HUD · OpenRouter real-time streaming chat (নিজের key) · Voice input ও spoken reply (browser support থাকলে) · Projects, files, editor, history, memories · Weather card · Ghost assistant (ওয়েবসাইটের ভিতরে)</p>
-    <div class="rowbtns"><button class="btn sm" onclick="go('workspace')">Projects খুলুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button><button class="btn ghost sm" onclick="go('admin')">Admin dashboard</button></div></div>
+    <div class="rowbtns"><button class="btn sm" onclick="go('workspace')">Projects খুলুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button><button class="btn ghost sm" onclick="go('admin')">Admin dashboard</button><button class="btn ghost sm" onclick="go('pilot')">✋ Pilot Mode</button></div></div>
   <div class="notice blue">সতর্কতা: এই ওয়েবসাইট আপনার ফোন বা TikTok নিয়ন্ত্রণ করতে পারে না। Ghost assistant শুধু এই ওয়েবসাইটের ভিতরেই সাহায্য করে।</div>
   <div class="card panel"><h3>Coming Soon</h3><p class="psub">নিচের মডিউলগুলো এখনো চালু নয়।</p><div class="soonlist" id="soonList2"></div></div>
 </section>
@@ -852,7 +869,7 @@ body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--a
   </div>
 </div>
 <div id="toast"></div>
-<script src="assets.js?v=20261225fix15-character-theme"></script>
+<script src="assets.js?v=20261225fix16-pilot-mode"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);

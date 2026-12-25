@@ -72,3 +72,19 @@ Android adaptive icon (safe padding built in — emblem stays inside the
   `adaptive-background-white.svg` (or a plain color in the adaptive-icon XML)
 - PWA maskable icons: `assets/icons/maskable.svg`, `maskable-white.svg`
   (declared `purpose: maskable` in `manifest.webmanifest`; PNG 192/512 alongside)
+
+## Pilot Mode (future APK) — developer instructions
+The website includes a **Pilot Mode** setup page (Settings → Pilot Mode) but
+**cannot control the phone**. Do not claim otherwise. In the APK:
+1. Implement an Android `AccessibilityService` (Kotlin) with a clear in-app
+   explanation screen before sending the user to
+   `Settings.ACTION_ACCESSIBILITY_SETTINGS`.
+2. Planned actions only after explicit user confirmation per task: open app,
+   click, type, scroll, back. Show the planned steps first ("হ্যাঁ, করুন").
+3. Extra confirmation before sending messages, calls, payments, posting or
+   deleting. Never read/type passwords, OTPs or PINs; stop on secure screens.
+4. Always-visible floating STOP button; stop immediately on tap, on
+   permission revoke, unexpected screen, or manual user interaction.
+5. No silent/background automation, no bypassing app security, CAPTCHA or
+   Play policy. Accessibility use must be disclosed in Play listing/Data
+   safety if published. Test on a real device before claiming it works.
