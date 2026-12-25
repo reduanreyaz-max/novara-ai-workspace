@@ -1,0 +1,1 @@
+{"name": "NOVARA AI", "short_name": "NOVARA AI", "description": "NOVARA AI — Modular AI Workspace by The Next Gen", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#020806", "theme_color": "#020806", "icons": [{"src": "assets/nextgen-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}

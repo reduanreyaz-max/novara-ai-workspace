@@ -9,8 +9,10 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120733'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%23a78bfa' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="novara-version" content="20261225fix6">
+<link rel="icon" type="image/svg+xml" href="assets/nextgen-logo.svg">
+<link rel="apple-touch-icon" href="assets/nextgen-logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -363,12 +365,33 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 .headlinks{display:grid;gap:10px;margin-top:12px}
 .headlinks a{display:flex;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(3,20,14,.7);color:var(--txt);text-decoration:none;font-weight:700}
 .headlinks a span{color:#2dffaa}
+
+/* character + themes fix6 */
+.avatar-stage{position:relative}
+#novaChar{position:absolute;inset:0;margin:auto;width:min(88%,300px);height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65));animation:novaFloat 4.5s ease-in-out infinite;z-index:2}
+@keyframes novaFloat{0%,100%{transform:translateY(4px)}50%{transform:translateY(-8px)}}
+.charpick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:3}
+.charpick button{width:74px;padding:6px;border-radius:16px;border:2px solid var(--line);background:rgba(3,20,14,.75);color:var(--txt);font-size:11px;font-weight:700}
+.charpick button img{width:100%;height:64px;object-fit:cover;object-position:top;border-radius:11px;display:block;margin-bottom:5px}
+.charpick button.on{border-color:var(--vio2);box-shadow:0 0 18px rgba(0,230,150,.55)}
+.themepick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.themepick button{padding:14px;border-radius:16px;border:2px solid var(--line);background:rgba(3,20,14,.75);color:var(--txt);font-weight:800;text-align:left}
+.themepick button small{display:block;color:var(--mut);font-weight:600;margin-top:3px}
+.themepick button.on{border-color:var(--vio2);box-shadow:0 0 18px rgba(0,230,150,.45)}
+.logo-mark{overflow:hidden;padding:0}.logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
+body.bw{--bg:#f4f4f4;--bg2:#fff;--card:rgba(255,255,255,.88);--card2:rgba(255,255,255,.94);--line:rgba(0,0,0,.18);--line2:rgba(0,0,0,.45);--txt:#111;--mut:#444;--mut2:#666;--vio:#111;--vio2:#000;--vio3:#222;--pink:#333;--green:#111;--grad:linear-gradient(135deg,#111,#555)}
+body.bw::before{background:linear-gradient(180deg,#fff,#e8e8e8)}
+body.bw::after{background-image:radial-gradient(rgba(0,0,0,.18) .6px,transparent .7px)}
+body.bw header{background:rgba(255,255,255,.86);border-bottom-color:rgba(0,0,0,.14)}
+body.bw .card{box-shadow:0 14px 34px rgba(0,0,0,.14)}
+body.bw .chip,body.bw .charpick button,body.bw .themepick button,body.bw .askbar{background:rgba(255,255,255,.92)}
+body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-shadow:0 0 0 2px #000 inset}
 </style>
 </head>
 <body>
 <header><div class="hbar">
   <div class="logo">
-    <div class="logo-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M18 46V18l28 28V18" stroke="#8affd1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="logo-mark"><img id="brandLogo" src="assets/nextgen-logo.svg" alt="The Next Gen logo"></div>
     <div><b>NOVARA <span>AI</span></b><small>COMMAND CENTER</small></div>
   </div>
   <div class="hsp"></div>
@@ -392,7 +415,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
         <button class="node" onclick="go('history')"><i></i>✦ Memory<small>হিস্ট্রি ও নোট</small></button>
         <button class="node" onclick="go('chat')"><i></i>💬 Chat<small>Real-time কথা</small></button>
       </div>
-      <div class="avatar-stage"><canvas id="core" width="700" height="700" aria-label="Nova particle avatar"></canvas></div>
+      <div class="avatar-stage"><canvas id="core" width="700" height="700" aria-label="Nova particle avatar"></canvas><img id="novaChar" alt="Nova character"></div>
       <div class="nodecol right">
         <button class="node" onclick="goSoul()"><i></i>🌸 Soul<small>কণ্ঠ ও স্বভাব</small></button>
         <button class="node" onclick="go('settings')"><i></i>⚙️ Settings<small>Key ও সেটিংস</small></button>
@@ -400,6 +423,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
     </div>
     <div class="statebar"><span class="statepill" id="novaState">● READY</span>
       <button class="stopall" onclick="stopAll()">■ Stop</button></div>
+    <div class="charpick" id="charPickHome" aria-label="Nova character বেছে নিন"></div>
     <div class="statgrid">
       <div class="hud-stat"><small>MODEL</small><b id="hudModel">—</b></div>
       <div class="hud-stat"><small>API KEY</small><b id="hudKey" class="off">NOT SET</b></div>
@@ -637,6 +661,10 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 <!-- ============ SETTINGS ============ -->
 <section class="view" id="view-settings">
   <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div><button class="connectbig" onclick="connectOpenRouter()">🔑 Connect OpenRouter API Key<small>১) Key নিন ২) নিচে Paste করুন ৩) Save → Test</small></button>
+  <div class="card panel"><h3>🎨 Interface ও Nova Character</h3><p class="psub">কালার বা সাদা-কালো interface বেছে নিন, আর পছন্দের Nova character সিলেক্ট করুন। পছন্দ এই ফোনেই সেভ থাকবে।</p>
+    <div class="themepick"><button type="button" id="themeColor" onclick="setTheme('color')">🌈 কালার Interface<small>Purple · Neon HUD</small></button>
+    <button type="button" id="themeBW" onclick="setTheme('bw')">⬛⬜ সাদা-কালো Interface<small>Black &amp; White</small></button></div>
+    <div class="charpick" id="charPickSettings" style="justify-content:flex-start"></div></div>
   <div class="card panel"><h3>Profile</h3><p class="psub">Shown in the welcome greeting and chat.</p>
     <div class="field"><label>DISPLAY NAME</label><input id="setName" placeholder="Your name"></div>
     <div class="field"><label>EMAIL (LOCAL DEMO ONLY)</label><input id="setEmail" type="email" placeholder="you@example.com"></div>
@@ -771,6 +799,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
   </div>
 </div>
 <div id="toast"></div>
+<script src="assets.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -803,7 +832,7 @@ const SOON=[
 ];
 function seed(){return{
  user:{name:"Reduan",email:"",signedIn:false},
- model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",autosave:true,notif:false,lang:"bn",
+ model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",character:"maroon",theme:"color",autosave:true,notif:false,lang:"bn",
  projects:[
   {id:"p1",name:"NOVARA Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
   {id:"p2",name:"Madrasa Website",desc:"Hamius Sunnah International Madrasa",progress:45,updated:Date.now()-86400000,thumb:"t2"},
@@ -1132,7 +1161,20 @@ function renderAdmin(){
  const soonHtml=SOON.map(s=>`<div class="soon"><div><b>${s[0]}</b><p>${s[1]}</p></div><span class="badge soon">COMING SOON</span></div>`).join("");$("soonList2").innerHTML=soonHtml;
  $("soonList").innerHTML=SOON.map(s=>`<div class="soon"><div><b>${s[0]}</b><p>${s[1]}</p></div><span class="badge soon">COMING SOON</span></div>`).join("");
 }
-function renderSettings(){
+
+const CHARACTERS={maroon:{name:"মেরুন Nova",src:(window.NOVARA_ASSETS||{}).characters?.maroon||""},emerald:{name:"সবুজ Nova",src:(window.NOVARA_ASSETS||{}).characters?.emerald||""},gold:{name:"সোনালি Nova",src:(window.NOVARA_ASSETS||{}).characters?.gold||""}};
+function applyLook(){
+ if(!CHARACTERS[S.character])S.character="maroon";
+ if(S.theme!=="bw")S.theme="color";
+ document.body.classList.toggle("bw",S.theme==="bw");
+ const img=$("novaChar");if(img)img.src=CHARACTERS[S.character].src;const bl=$("brandLogo");if(bl&&window.NOVARA_ASSETS?.logo)bl.src=window.NOVARA_ASSETS.logo;
+ const html=Object.entries(CHARACTERS).map(([id,c])=>`<button type="button" class="${S.character===id?"on":""}" onclick="setCharacter('${id}')" aria-pressed="${S.character===id}"><img src="${c.src}" alt="${c.name}">${c.name}</button>`).join("");
+ ["charPickHome","charPickSettings"].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
+ const tc=$("themeColor"),tb=$("themeBW");if(tc)tc.classList.toggle("on",S.theme==="color");if(tb)tb.classList.toggle("on",S.theme==="bw");
+}
+function setCharacter(id){S.character=id;save();applyLook();toast("Nova character: "+CHARACTERS[id].name)}
+function setTheme(t){S.theme=t;save();applyLook();toast(t==="bw"?"সাদা-কালো interface চালু":"কালার interface চালু")}
+function renderSettings(){applyLook();
  if(document.activeElement!==$("setName"))$("setName").value=S.user.name||"";
  if(document.activeElement!==$("setEmail"))$("setEmail").value=S.user.email||"";
  $("setLang").value=S.lang||"bn";
@@ -1332,7 +1374,7 @@ function addTask(e){e.preventDefault();const v=$("taskInput").value.trim();if(!v
 function toggleTask(id){const t=(S.tasks||[]).find(x=>x.id===id);if(t){t.done=!t.done;save();renderTasks()}}
 function editTask(id,v){const t=(S.tasks||[]).find(x=>x.id===id);if(t&&v.trim()){t.text=v.trim();save()}renderTasks()}
 function deleteTask(id){S.tasks=(S.tasks||[]).filter(x=>x.id!==id);save();renderTasks()}
-function renderAll(){renderHome();renderChat();renderWorkspace();renderHistory();renderAdmin();renderSettings();renderTranscript();renderTasks()}
+function renderAll(){applyLook();renderHome();renderChat();renderWorkspace();renderHistory();renderAdmin();renderSettings();renderTranscript();renderTasks()}
 
 /* Avatar particle core */
 (function(){const cv=$("core"),ctx=cv.getContext("2d");let t=0;
