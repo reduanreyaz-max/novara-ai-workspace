@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix14-overlap">
+<meta name="novara-version" content="20261225fix15-character-theme">
 <link rel="icon" id="faviconLink" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" id="touchIconLink" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -405,6 +405,35 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
 #novaPhoto::after{background:radial-gradient(circle at 50% 42%,transparent 54%,rgba(2,10,7,.42) 78%,rgba(2,10,7,.94) 100%),linear-gradient(180deg,rgba(2,10,7,.28),transparent 24%,transparent 72%,rgba(2,10,7,.92))}
 #novaPhoto img{object-position:center 14%;-webkit-mask-image:radial-gradient(circle at 50% 44%,#000 62%,rgba(0,0,0,.82) 80%,transparent 99%);mask-image:radial-gradient(circle at 50% 44%,#000 62%,rgba(0,0,0,.82) 80%,transparent 99%)}
 @media(max-width:520px){.hud-grid{grid-template-columns:82px minmax(0,1fr) 82px;gap:8px}.node{font-size:12.5px;padding:11px 4px}.node small{font-size:10px}}
+
+/* fix15: character drives whole-home theme (same layout, colour/glow only) */
+body{--acc:0,230,150;--acc2:0,212,255;transition:background .45s}
+body[data-character="maroon"]{--acc:225,29,72;--acc2:245,158,11;--bg:#0d0206;--card:rgba(45,6,18,.66);--card2:rgba(66,8,26,.66);--line:rgba(251,113,133,.26);--line2:rgba(251,113,133,.55);--txt:#fff1f2;--mut:#e7a6b4;--vio:#e11d48;--vio2:#fb7185;--vio3:#fecdd3;--pink:#f59e0b;--grad:linear-gradient(135deg,#881337,#e11d48 55%,#f59e0b)}
+body[data-character="purple"]{--acc:147,51,234;--acc2:236,72,153;--bg:#0a0214;--card:rgba(32,8,58,.66);--card2:rgba(46,12,82,.66);--line:rgba(192,132,252,.28);--line2:rgba(192,132,252,.58);--txt:#faf5ff;--mut:#c9a8e8;--vio:#9333ea;--vio2:#c084fc;--vio3:#e9d5ff;--pink:#ec4899;--grad:linear-gradient(135deg,#581c87,#9333ea 55%,#ec4899)}
+body[data-character="emerald"]{--acc:0,230,150;--acc2:0,212,255}
+body[data-character="gold"]{--acc:245,158,11;--acc2:225,29,72;--bg:#0d0801;--card:rgba(48,32,4,.66);--card2:rgba(70,46,6,.66);--line:rgba(251,191,36,.28);--line2:rgba(251,191,36,.58);--txt:#fffbeb;--mut:#e3c58a;--vio:#d97706;--vio2:#fbbf24;--vio3:#fde68a;--pink:#fb7185;--grad:linear-gradient(135deg,#78350f,#f59e0b 55%,#fde68a)}
+body:not(.bw)::before{background:radial-gradient(900px 520px at 85% -10%,rgba(var(--acc),.34),transparent 60%),radial-gradient(720px 520px at -10% 30%,rgba(var(--acc),.24),transparent 60%),radial-gradient(620px 620px at 50% 115%,rgba(var(--acc2),.18),transparent 60%),linear-gradient(180deg,var(--bg),#010202)}
+body:not(.bw)::after{background-image:radial-gradient(rgba(var(--acc),.5) .6px,transparent .7px)}
+body:not(.bw) header{background:rgba(0,0,0,.55);border-bottom-color:rgba(var(--acc),.28)}
+body:not(.bw) .card{box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 26px rgba(var(--acc),.13),inset 0 1px 0 rgba(var(--acc),.16)}
+body:not(.bw) .logo-mark{box-shadow:0 0 24px rgba(var(--acc),.55);border-color:rgba(var(--acc),.6)}
+body:not(.bw) .node{background:linear-gradient(160deg,rgba(var(--acc),.20),rgba(0,0,0,.78));border-color:rgba(var(--acc),.5);box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 16px rgba(var(--acc),.18)}
+body:not(.bw) .node::after{background:linear-gradient(90deg,transparent,rgb(var(--acc)))}
+body:not(.bw) .node i{background:rgb(var(--acc));box-shadow:0 0 12px rgb(var(--acc))}
+body:not(.bw) .avatar-stage{background:radial-gradient(circle at 50% 42%,rgba(var(--acc),.22),rgba(0,0,0,.94) 74%);box-shadow:inset 0 0 46px rgba(0,0,0,.9),inset 0 0 70px rgba(var(--acc),.28),0 0 34px rgba(var(--acc),.24)}
+body:not(.bw) .avatar-stage::before{border-color:rgba(var(--acc),.55);box-shadow:0 0 34px rgba(var(--acc),.28),inset 0 0 34px rgba(var(--acc),.16)}
+body:not(.bw) .avatar-stage::after{border-color:rgba(var(--acc2),.5)}
+body:not(.bw) #novaPhoto img{filter:saturate(1.12) contrast(1.04) drop-shadow(0 0 26px rgba(var(--acc),.38))}
+body:not(.bw) .transcript h3,body:not(.bw) .tline b{color:var(--vio3)}
+body:not(.bw) .statepill{color:var(--vio3);border-color:rgba(var(--acc),.55);box-shadow:0 0 18px rgba(var(--acc),.22)}
+body:not(.bw) .charpick button.on{border-color:rgb(var(--acc));box-shadow:0 0 22px rgba(var(--acc),.6)}
+body:not(.bw) .hud-stat b.on{color:var(--vio2)}
+body:not(.bw) .micbtn{background:radial-gradient(circle at 35% 35%,var(--vio3),rgb(var(--acc)) 48%,rgba(0,0,0,.85) 105%);border-color:rgba(var(--acc),.8);box-shadow:0 0 34px rgba(var(--acc),.7)}
+body:not(.bw) .navbtn.active{background:linear-gradient(150deg,rgba(var(--acc),.42),rgba(0,0,0,.35))!important;box-shadow:inset 0 0 0 1px rgba(var(--acc),.55),0 0 18px rgba(var(--acc),.35)}
+body:not(.bw) #ghostBtn{background:radial-gradient(circle at 35% 30%,var(--vio3),rgba(var(--acc),.8) 58%,rgba(0,0,0,.85));box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 26px rgba(var(--acc),.55)}
+body:not(.bw) #connectEdge{background:linear-gradient(180deg,rgba(var(--acc),.4),rgba(0,0,0,.88));color:var(--vio3);border-color:rgba(var(--acc),.55);box-shadow:4px 0 18px rgba(var(--acc),.3)}
+body:not(.bw) .pill{border-color:rgba(var(--acc),.5);color:var(--vio3)}
+body:not(.bw) .pill i{background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--acc))}
 </style>
 </head>
 <body>
@@ -823,7 +852,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
   </div>
 </div>
 <div id="toast"></div>
-<script src="assets.js?v=20261225fix14-overlap"></script>
+<script src="assets.js?v=20261225fix15-character-theme"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -1190,7 +1219,7 @@ const CHARACTERS={maroon:{name:"মেরুন Nova"},purple:{name:"বেগ�
 function applyLook(){
  if(!CHARACTERS[S.character])S.character="maroon";
  if(S.theme!=="bw")S.theme="color";
- document.body.classList.toggle("bw",S.theme==="bw");
+ document.body.classList.toggle("bw",S.theme==="bw");document.body.dataset.character=S.character;window.__accRGB={maroon:"225,29,72",purple:"147,51,234",emerald:"0,230,150",gold:"245,158,11"}[S.character];window.__acc2RGB={maroon:"245,158,11",purple:"236,72,153",emerald:"0,212,255",gold:"225,29,72"}[S.character];const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content={maroon:"#0d0206",purple:"#0a0214",emerald:"#020806",gold:"#0d0801"}[S.character];
  if(!["color","white","black"].includes(S.logoStyle))S.logoStyle="color";
  const bl=$("brandLogo");const logoSrc={color:window.NOVARA_ASSETS?.logo,white:window.NOVARA_ASSETS?.logoWhite,black:window.NOVARA_ASSETS?.logoBlack}[S.logoStyle];
  if(bl&&logoSrc)bl.src=logoSrc;
@@ -1417,20 +1446,20 @@ function renderAll(){applyLook();renderHome();renderChat();renderWorkspace();ren
  function draw(){t+=.01;const W=cv.width,H=cv.height,cx=W/2,cy=H/2,R=W*.37*(1+Math.sin(t*2)*.02);
   ctx.clearRect(0,0,W,H);
   let g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.9);
-  g.addColorStop(0,"rgba(190,255,220,.5)");g.addColorStop(.45,"rgba(0,230,150,.18)");g.addColorStop(1,"rgba(0,230,150,0)");
+  const A=window.__accRGB||"0,230,150",B=window.__acc2RGB||"0,212,255";g.addColorStop(0,`rgba(${A},.5)`);g.addColorStop(.45,`rgba(${A},.18)`);g.addColorStop(1,`rgba(${A},0)`);
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.9,0,6.29);ctx.fill();
   for(let i=0;i<3;i++){ctx.save();ctx.translate(cx,cy);ctx.rotate(t*(i%2?-.25:.3)+i*1.05);
-   ctx.strokeStyle=`rgba(${i===1?"0,212,255":"45,255,170"},${.55-i*.12})`;ctx.lineWidth=2.4;
+   ctx.strokeStyle=`rgba(${i===1?B:A},${.55-i*.12})`;ctx.lineWidth=2.4;
    ctx.setLineDash([R*.7,R*.35]);ctx.beginPath();ctx.arc(0,0,R*(1.18+i*.16),0,6.29);ctx.stroke();ctx.restore()}
   pts.forEach(pt=>{const a=pt.a+t*.35,x3=Math.sin(pt.ph)*Math.cos(a),y3=Math.cos(pt.ph),z=Math.sin(pt.ph)*Math.sin(a);
    const sc=1/(1.6-z*.45),x=cx+x3*R*pt.r*sc*1.25,y=cy+y3*R*pt.r*sc*1.25;
    const tw=.45+.55*Math.abs(Math.sin(t*3+pt.p));
    ctx.globalAlpha=(.25+.75*((z+1)/2))*tw;
-   ctx.fillStyle=z>0?"#8affd1":"#00b37a";
+   ctx.fillStyle=`rgba(${z>0?A:B},.95)`;
    ctx.beginPath();ctx.arc(x,y,pt.s*sc*1.7,0,6.29);ctx.fill()});
   ctx.globalAlpha=1;
   g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.32);
-  g.addColorStop(0,"rgba(240,255,246,.95)");g.addColorStop(.5,"rgba(45,255,170,.55)");g.addColorStop(1,"rgba(45,255,170,0)");
+  g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.5,`rgba(${A},.55)`);g.addColorStop(1,`rgba(${A},0)`);
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*.32,0,6.29);ctx.fill();
   requestAnimationFrame(draw)}
  draw()})();
