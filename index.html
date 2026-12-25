@@ -326,7 +326,13 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 .connectbig small{display:block;font-weight:700;font-size:12.5px;margin-top:4px}
 .keypanel{scroll-margin-top:150px}.keypanel.flash{outline:3px solid #2dffaa;box-shadow:0 0 34px rgba(0,230,150,.7)}
 
-.panel,.bcard,.connect{border-radius:22px}.field select,.field input{font-size:16px}input[type=range]{width:100%;accent-color:#00e676;height:34px}.voicegrid{display:grid;gap:12px}.voicegrid label{font-size:13px;font-weight:700;color:var(--mut)}.contactrow{display:grid;gap:10px}.contactrow input,.contactrow textarea{background:rgba(3,20,14,.8);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;font-size:16px}
+.panel,.bcard,.connect{border-radius:22px}
+.actioncard{margin-top:12px;padding:15px;border-radius:18px;background:linear-gradient(145deg,rgba(0,230,150,.16),rgba(0,176,255,.10));border:1px solid var(--line2);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.actioncard b{font-size:16px}.actioncard p{color:var(--mut);font-size:13px;line-height:1.65;margin:6px 0 12px;word-break:break-word}
+.actioncard .openbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;background:linear-gradient(135deg,#00e676,#00b0ff);color:#02150d;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.actioncard input{width:100%;margin:0 0 10px;background:rgba(3,20,14,.85);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:0;font-size:16px;color:var(--txt)}
+.cmdex{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cmdex button{padding:9px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(5,36,26,.7);color:#8affd1;font-size:12.5px;font-weight:700;text-align:left}
+.cmdhint{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:10px;text-align:center}.field select,.field input{font-size:16px}input[type=range]{width:100%;accent-color:#00e676;height:34px}.voicegrid{display:grid;gap:12px}.voicegrid label{font-size:13px;font-weight:700;color:var(--mut)}.contactrow{display:grid;gap:10px}.contactrow input,.contactrow textarea{background:rgba(3,20,14,.8);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;font-size:16px}
 </style>
 </head>
 <body>
@@ -374,6 +380,14 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
     <div class="voicebar">
       <button class="chip" id="voiceBtn" onclick="startVoice()">🎙️ কথা বলুন</button>
       <button class="chip" id="ttsChip" onclick="toggleTts()">🔊 উত্তর শুনুন: <span id="ttsState">Off</span></button>
+    </div>
+    <div class="cmdhint">🎙️ কমান্ড বলুন বা লিখুন — Nova action card বানিয়ে দেবে, Open চাপলেই খুলবে:</div>
+    <div class="cmdex">
+      <button onclick="runExample(this)">▶️ YouTube খুলে ভাইরাল মুভি সার্চ করো</button>
+      <button onclick="runExample(this)">🔎 Google-এ আজকের আবহাওয়া সার্চ করো</button>
+      <button onclick="runExample(this)">🗺️ Maps-এ ঢাকা বিশ্ববিদ্যালয় সার্চ করো</button>
+      <button onclick="runExample(this)">💬 WhatsApp-এ মেসেজ পাঠাও</button>
+      <button onclick="runExample(this)">📞 কল দাও</button>
     </div>
     <div class="herostats"><span>MODEL<b id="hsModel">—</b></span><span>KEY<b id="hsKey">Not set</b></span></div>
   </div>
@@ -815,7 +829,7 @@ function renderChat(){
  $("chatTitle").textContent=c.title;
  $("chatBox").innerHTML=c.messages.map(m=>`
   <div class="msg ${m.role==="ai"?"ai":"me"}"><span class="mav">${m.role==="ai"?"N":esc((S.user.name||"U").charAt(0).toUpperCase())}</span>
-  <div class="mbody">${esc(m.text)}<small>${m.role==="ai"?"Nova":"You"} · ${ago(m.time)}</small></div></div>`).join("");
+  <div class="mbody">${esc(m.text)}${m.action?actionCardHtml(m.action):""}<small>${m.role==="ai"?"Nova":"You"} · ${ago(m.time)}</small></div></div>`).join("");
  $("chatBox").scrollTop=$("chatBox").scrollHeight;
 }
 function ensureChat(){let c=S.chats.find(x=>x.id===S.activeChat);
@@ -831,7 +845,9 @@ async function pushMsg(text){
  row.innerHTML='<span class="mav">N</span><div class="mbody"><span class="typing"><i></i><i></i><i></i></span></div>';
  box.appendChild(row);box.scrollTop=box.scrollHeight;
  const body=row.querySelector(".mbody");
- const finish=(msg)=>{ai.text=msg;c.updated=Date.now();save();renderAll();if(S.tts)speak(msg)};
+ const finish=(msg,action)=>{ai.text=msg;if(action)ai.action=action;c.updated=Date.now();save();renderAll();if(S.tts)speak(msg)};
+ const cmd=parseCommand(text);
+ if(cmd){finish(cmd.reply,cmd.action);return}
  if(!keyReady()){finish("আসসালামু আলাইকুম "+(S.user.name||"")+" 🌸 Real-time উত্তর পেতে আগে Settings-এ OpenRouter API key বসান। Key শুধু এই ব্রাউজারেই থাকবে ইনশাআল্লাহ। তারপর আবার জিজ্ঞেস করুন।");go("settings");return}
  $("stopBtn").style.display="inline-flex";$("hudStatus")&&($("hudStatus").textContent="THINKING");
  streamAbort=new AbortController();
@@ -860,6 +876,56 @@ async function pushMsg(text){
   else finish("দুঃখিত স্যার 🌸 "+e.message);
  }finally{streamAbort=null;$("stopBtn").style.display="none";const h=$("hudStatus");if(h)h.textContent="READY"}
 }
+/* Command actions — action card + user tap Open (browser popup rules); no auto-send/call */
+function bnDigits(t){return String(t).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))}
+function cleanQuery(t,extra){
+ let q=" "+bnDigits(t).toLowerCase()+" ";
+ const stops=["youtube","ইউটিউব","google","গুগল","maps","map","ম্যাপ","whatsapp","হোয়াটসঅ্যাপ","হোয়াটস্যাপ","খুলে","খুলো","খোলো","open","সার্চ করো","সার্চ","search","করো","কর","দাও","দিন","আমার জন্য","আমাকে","একটা","একটি","সুন্দর","ভালো","এবার","বর্তমানে","nova","নোভা","নূরা","hey","হেই","please","প্লিজ","-এ","-তে","এ ","তে "];
+ [...stops,...(extra||[])].forEach(w=>{q=q.split(w).join(" ")});
+ return q.replace(/[?!।,;:"]/g," ").replace(/\s+/g," ").trim()}
+function actionCardHtml(a){
+ const head=`<div class="actioncard"><b>${esc(a.icon)} ${esc(a.title)}</b><p>${esc(a.desc)}</p>`;
+ if(a.type==="whatsapp")return head+`<input id="waNum_${a.id}" inputmode="tel" placeholder="নম্বর লিখুন (01XXXXXXXXX)" value="${esc(a.phone||"")}"><input id="waMsg_${a.id}" placeholder="মেসেজ লিখুন" value="${esc(a.msg||"")}"><button class="openbtn" onclick="confirmAction('${a.id}')">💬 WhatsApp খুলুন (চাপ দিন)</button></div>`;
+ if(a.type==="call")return head+`<input id="telNum_${a.id}" inputmode="tel" placeholder="নম্বর লিখুন (01XXXXXXXXX)" value="${esc(a.phone||"")}"><button class="openbtn" onclick="confirmAction('${a.id}')">📞 Call খুলুন (চাপ দিন)</button></div>`;
+ return head+`<a class="openbtn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.label)} ↗</a></div>`}
+function findAction(id){for(const c of S.chats)for(const m of c.messages)if(m.action&&m.action.id===id)return m.action;return null}
+function confirmAction(id){const a=findAction(id);if(!a)return;
+ if(a.type==="whatsapp"){const n=bnDigits(document.getElementById("waNum_"+id).value).replace(/\D/g,"");
+  const msg=document.getElementById("waMsg_"+id).value.trim();
+  if(n.length<10)return toast("আগে সঠিক নম্বর লিখুন স্যার");
+  if(!confirm("WhatsApp খুলবে, মেসেজ আপনি নিজে পাঠাবেন। খুলবো?"))return;
+  window.open("https://wa.me/"+(n.startsWith("880")?n:"880"+n.replace(/^0/,""))+(msg?"?text="+encodeURIComponent(msg):""),"_blank")}
+ if(a.type==="call"){const n=bnDigits(document.getElementById("telNum_"+id).value).replace(/\D/g,"");
+  if(n.length<10)return toast("আগে সঠিক নম্বর লিখুন স্যার");
+  if(!confirm("Call app খুলবে, call আপনি নিজে করবেন। খুলবো?"))return;
+  location.href="tel:"+(n.startsWith("880")?"+"+n:n)}}
+function runExample(btn){const t=btn.textContent.replace(/^[^\p{L}\p{N}]+/u,"").trim();go("chat");pushMsg(t)}
+function parseCommand(raw){
+ const t=bnDigits(raw),low=t.toLowerCase(),id=uid();
+ const phone=(t.match(/(\+?\d[\d\s-]{8,}\d)/)||[])[1]?.replace(/[\s-]/g,"")||"";
+ if(/whatsapp|হোয়াটস/.test(low)){
+  let msg="";const mm=t.match(/(?:মেসেজ|message)\s*[:：]?\s*(.+)$/i);
+  if(mm&&!/পাঠাও|পাঠান|send/i.test(mm[1]))msg=mm[1].trim();
+  return{reply:"ঠিক আছে স্যার 🌸 নম্বর আর মেসেজ ঠিক করে WhatsApp খুলুন বাটনে চাপ দিন। মেসেজটা আপনি নিজে পাঠাবেন ইনশাআল্লাহ।",
+   action:{id,type:"whatsapp",icon:"💬",title:"WhatsApp মেসেজ",desc:"ওয়েবসাইট অটোমেটিক মেসেজ পাঠাতে পারে না — চাপ দিলে WhatsApp খুলবে, পাঠানো আপনার হাতে।",phone,msg}}}
+ if(/(কল|call|ফোন)/.test(low)&&/(দাও|দিন|করো|কর|call)/.test(low)){
+  return{reply:"ঠিক আছে স্যার 🌸 নম্বর ঠিক করে Call খুলুন বাটনে চাপ দিন, callটা আপনি নিজে করবেন ইনশাআল্লাহ।",
+   action:{id,type:"call",icon:"📞",title:"কল করুন",desc:"ওয়েবসাইট অটোমেটিক কল দিতে পারে না — চাপ দিলে Call app খুলবে।",phone}}}
+ if(/youtube|ইউটিউব/.test(low)){
+  let q=cleanQuery(t,["মুভিটা","ছবিটা","যে","হয়ে"]);
+  if(/(ভাইরাল|viral)/.test(low)&&/(মুভি|movie|ছবি|film)/.test(low))q="ভাইরাল মুভি ট্রেইলার";
+  if(!q)q="viral video";
+  return{reply:"ঠিক আছে স্যার 🌸 YouTube-এ “"+q+"” সার্চ তৈরি। Open চাপলেই YouTube খুলবে ইনশাআল্লাহ।",
+   action:{id,type:"link",icon:"▶️",title:"YouTube সার্চ: "+q,desc:"Browser-এর নিয়মে অটোমেটিক নতুন tab খোলা যায় না, তাই Open বাটনে চাপ দিন।",label:"▶️ YouTube খুলুন (চাপ দিন)",url:"https://www.youtube.com/results?search_query="+encodeURIComponent(q)}}}
+ if(/maps|ম্যাপ|লোকেশন|রাস্তা দেখাও/.test(low)){
+  const q=cleanQuery(t,["লোকেশন","রাস্তা","দেখাও"])||"ঢাকা";
+  return{reply:"ঠিক আছে স্যার 🌸 Maps-এ “"+q+"” তৈরি। Open চাপলেই Maps খুলবে ইনশাআল্লাহ।",
+   action:{id,type:"link",icon:"🗺️",title:"Maps সার্চ: "+q,desc:"Open বাটনে চাপ দিলে Google Maps-এ জায়গাটা দেখাবে।",label:"🗺️ Maps খুলুন (চাপ দিন)",url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}}}
+ if(/google|গুগল|সার্চ করো|search/.test(low)){
+  const q=cleanQuery(t)||"আজকের খবর";
+  return{reply:"ঠিক আছে স্যার 🌸 Google-এ “"+q+"” সার্চ তৈরি। Open চাপলেই খুলবে ইনশাআল্লাহ।",
+   action:{id,type:"link",icon:"🔎",title:"Google সার্চ: "+q,desc:"Open বাটনে চাপ দিলে Google সার্চ খুলবে।",label:"🔎 Google খুলুন (চাপ দিন)",url:"https://www.google.com/search?q="+encodeURIComponent(q)}}}
+ return null}
 function sendChat(e){e.preventDefault();const v=$("chatInput").value.trim();if(!v)return false;$("chatInput").value="";pushMsg(v);return false}
 function heroAsk(e){e.preventDefault();const v=$("heroInput").value.trim();if(!v){go("chat");return false}$("heroInput").value="";go("chat");pushMsg(v);return false}
 function quickAsk(prefix){go("chat");$("chatInput").value=prefix;$("chatInput").focus()}
