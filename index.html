@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix7">
+<meta name="novara-version" content="20261225fix8-3d">
 <link rel="icon" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -368,11 +368,15 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 
 /* character + themes fix6 */
 .avatar-stage{position:relative}
-#novaChar{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:.82;height:auto;object-fit:cover;object-position:center 16%;border-radius:50%;pointer-events:none;opacity:.97;filter:saturate(1.08) contrast(1.03) drop-shadow(0 0 26px rgba(0,230,150,.35));-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 46%,#000 52%,rgba(0,0,0,.92) 66%,transparent 80%);mask-image:radial-gradient(ellipse 72% 62% at 50% 46%,#000 52%,rgba(0,0,0,.92) 66%,transparent 80%);animation:novaFloat 4.5s ease-in-out infinite;z-index:2}
-@keyframes novaFloat{0%,100%{transform:translate(-50%,-48%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.025)}}
+#nova3d{position:absolute;inset:-4% -10%;z-index:2;pointer-events:none}
+#nova3d canvas{width:100%!important;height:100%!important;display:block}
+.charpick .orb{width:52px;height:52px;border-radius:50%;display:block;margin:0 auto 5px;box-shadow:inset -10px -12px 22px rgba(0,0,0,.45),inset 8px 10px 18px rgba(255,255,255,.35),0 0 18px rgba(45,255,170,.35)}
+.orb.maroon{background:radial-gradient(circle at 35% 30%,#ffd7e2,#a4133c 45%,#4a0618)}
+.orb.emerald{background:radial-gradient(circle at 35% 30%,#d8ffe9,#059669 45%,#022c22)}
+.orb.gold{background:radial-gradient(circle at 35% 30%,#fff3c4,#d97706 48%,#451a03)}}
 .charpick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:3}
 .charpick button{width:74px;padding:6px;border-radius:16px;border:2px solid var(--line);background:rgba(3,20,14,.75);color:var(--txt);font-size:11px;font-weight:700}
-.charpick button img{width:56px;height:56px;object-fit:cover;object-position:center 16%;border-radius:50%;display:block;margin:0 auto 5px;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 78%);mask-image:radial-gradient(circle,#000 62%,transparent 78%)}
+
 .charpick button.on{border-color:var(--vio2);box-shadow:0 0 18px rgba(0,230,150,.55)}
 .themepick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .themepick button{padding:14px;border-radius:16px;border:2px solid var(--line);background:rgba(3,20,14,.75);color:var(--txt);font-weight:800;text-align:left}
@@ -415,7 +419,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
         <button class="node" onclick="go('history')"><i></i>✦ Memory<small>হিস্ট্রি ও নোট</small></button>
         <button class="node" onclick="go('chat')"><i></i>💬 Chat<small>Real-time কথা</small></button>
       </div>
-      <div class="avatar-stage"><canvas id="core" width="700" height="700" aria-label="Nova particle avatar"></canvas><img id="novaChar" alt="Nova character"></div>
+      <div class="avatar-stage"><canvas id="core" width="700" height="700" aria-label="Nova HUD core"></canvas><div id="nova3d" aria-label="Nova 3D animated avatar"></div></div>
       <div class="nodecol right">
         <button class="node" onclick="goSoul()"><i></i>🌸 Soul<small>কণ্ঠ ও স্বভাব</small></button>
         <button class="node" onclick="go('settings')"><i></i>⚙️ Settings<small>Key ও সেটিংস</small></button>
@@ -567,7 +571,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
       </div>
     </div>
   </div>
-  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix7 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix7 যোগ করে খুলুন।</small></footer>
+  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix8-3d · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix8-3d যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -1162,13 +1166,14 @@ function renderAdmin(){
  $("soonList").innerHTML=SOON.map(s=>`<div class="soon"><div><b>${s[0]}</b><p>${s[1]}</p></div><span class="badge soon">COMING SOON</span></div>`).join("");
 }
 
-const CHARACTERS={maroon:{name:"মেরুন Nova",src:(window.NOVARA_ASSETS||{}).characters?.maroon||""},emerald:{name:"সবুজ Nova",src:(window.NOVARA_ASSETS||{}).characters?.emerald||""},gold:{name:"সোনালি Nova",src:(window.NOVARA_ASSETS||{}).characters?.gold||""}};
+const CHARACTERS={maroon:{name:"মেরুন Nova"},emerald:{name:"সবুজ Nova"},gold:{name:"সোনালি Nova"}};
 function applyLook(){
  if(!CHARACTERS[S.character])S.character="maroon";
  if(S.theme!=="bw")S.theme="color";
  document.body.classList.toggle("bw",S.theme==="bw");
- const img=$("novaChar");if(img)img.src=CHARACTERS[S.character].src;const bl=$("brandLogo");if(bl&&window.NOVARA_ASSETS?.logo)bl.src=window.NOVARA_ASSETS.logo;
- const html=Object.entries(CHARACTERS).map(([id,c])=>`<button type="button" class="${S.character===id?"on":""}" onclick="setCharacter('${id}')" aria-pressed="${S.character===id}"><img src="${c.src}" alt="${c.name}">${c.name}</button>`).join("");
+ const bl=$("brandLogo");if(bl&&window.NOVARA_ASSETS?.logo)bl.src=window.NOVARA_ASSETS.logo;
+ if(window.__nova3dSetColor)window.__nova3dSetColor(S.character);
+ const html=Object.entries(CHARACTERS).map(([id,c])=>`<button type="button" class="${S.character===id?"on":""}" onclick="setCharacter('${id}')" aria-pressed="${S.character===id}"><span class="orb ${id}"></span>${c.name}</button>`).join("");
  ["charPickHome","charPickSettings"].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
  const tc=$("themeColor"),tb=$("themeBW");if(tc)tc.classList.toggle("on",S.theme==="color");if(tb)tb.classList.toggle("on",S.theme==="bw");
 }
@@ -1346,7 +1351,7 @@ function loadWeather(){$("weatherDesc").textContent="আবহাওয়া �
 function setNovaState(st){
  const pill=$("novaState"),h=$("hudStatus");
  if(pill){pill.textContent="● "+st;pill.className="statepill "+st.toLowerCase()}
- if(h)h.textContent=st}
+ if(h)h.textContent=st;window.__novaState=st}
 function stopAll(){
  if(window.speechSynthesis)speechSynthesis.cancel();
  if(recog){try{recog.stop()}catch(e){}}
@@ -1411,6 +1416,113 @@ save();renderAll();
 
 function connectOpenRouter(){go('settings');setTimeout(()=>{const el=document.getElementById('apiKeyPanel');el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');document.getElementById('apiKeyInput').focus();setTimeout(()=>el.classList.remove('flash'),2600)},80)}
 if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+</script>
+
+<script type="module">
+const THREE=await import('./vendor/three.module.js').catch(()=>import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'));
+const host=document.getElementById('nova3d');
+if(host){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(34,1,.1,50);cam.position.set(0,1.55,7.2);cam.lookAt(0,1.35,0);
+ scene.add(new THREE.AmbientLight(0xffffff,.85));
+ const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,5,4);scene.add(key);
+ const rim=new THREE.PointLight(0x2dffaa,18,12);rim.position.set(-3,2.5,-2);scene.add(rim);
+ const fill=new THREE.PointLight(0xff7ab6,8,10);fill.position.set(3,1,3);scene.add(fill);
+ const M=(c,r=.55,m=.05)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const skin=M(0xf2b58c,.62),skin2=M(0xe79a6f,.65),hairM=M(0x2b160f,.48),dressM=M(0x8f1032,.42,.12),accentM=M(0xffc94d,.25,.75),dark=M(0x1a0d12,.4),white=M(0xffffff,.25),lipM=M(0xc22a4a,.35),cheekM=new THREE.MeshBasicMaterial({color:0xff8fab,transparent:true,opacity:.55});
+ const nova=new THREE.Group();scene.add(nova);
+ const add=(parent,geo,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o};
+ const sph=(r=1)=>new THREE.SphereGeometry(r,40,28), cap=(r,l)=>new THREE.CapsuleGeometry(r,l,8,20);
+ // platform + HUD rings
+ add(nova,new THREE.CylinderGeometry(1.25,1.4,.09,48),M(0x062e22,.3,.4),0,-1.62,0);
+ const ring1=add(nova,new THREE.TorusGeometry(1.55,.025,10,90),new THREE.MeshBasicMaterial({color:0x2dffaa}),0,.25,-.35);ring1.rotation.x=.25;
+ const ring2=add(nova,new THREE.TorusGeometry(1.85,.018,10,90),new THREE.MeshBasicMaterial({color:0x38bdf8}),0,.25,-.5);ring2.rotation.set(1.15,.3,0);
+ const ring3=add(nova,new THREE.TorusGeometry(1.28,.02,10,80),accentM,0,-1.5,0);ring3.rotation.x=Math.PI/2;
+ // particles
+ const pg=new THREE.BufferGeometry(),pp=[];for(let i=0;i<260;i++){const a=Math.random()*6.28,r=1.5+Math.random()*.9;pp.push(Math.cos(a)*r,-1.4+Math.random()*3.6,Math.sin(a)*r-.4)}
+ pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
+ const particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0x8affd1,size:.035,transparent:true,opacity:.8}));nova.add(particles);
+ // dress skirt (lathe) + torso
+ const pts=[];[[.02,-1.58],[.95,-1.55],[.88,-1.1],[.58,-.55],[.42,-.15],[.46,.18]].forEach(p=>pts.push(new THREE.Vector2(p[0],p[1])));
+ add(nova,new THREE.LatheGeometry(pts,48),dressM,0,0,0,1,1,.82);
+ add(nova,cap(.43,.55),dressM,0,.48,0,1,1.05,.78); // torso
+ add(nova,sph(.26),dressM,-.22,.70,.22,1,.9,.68);add(nova,sph(.26),dressM,.22,.70,.22,1,.9,.68); // bust form
+ const belt=add(nova,new THREE.TorusGeometry(.46,.055,12,48),accentM,0,.08,0,1,1,.8);belt.rotation.x=Math.PI/2;
+ add(nova,sph(.13),accentM,0,.62,.48,1,1,.45); // gem brooch
+ // arms with shoulder pivots
+ function arm(side){const g=new THREE.Group();g.position.set(.48*side,.82,.14);nova.add(g);
+  add(g,sph(.20),dressM,0,0,0); // sleeve puff
+  const up=add(g,cap(.13,.42),skin,.16*side,-.34,.02);up.rotation.z=.38*side;
+  const fore=new THREE.Group();fore.position.set(.34*side,-.62,.05);g.add(fore);
+  const f=add(fore,cap(.105,.36),skin,.08*side,-.24,.06);f.rotation.z=.25*side;
+  add(fore,sph(.14),skin,.18*side,-.52,.10, .85,1.15,.5); // hand
+  const br=add(fore,new THREE.TorusGeometry(.13,.025,8,24),accentM,.13*side,-.42,.09);br.rotation.x=1.2;
+  g.userData.fore=fore;return g}
+ const armL=arm(-1),armR=arm(1);
+ armL.rotation.z=.22;armR.rotation.z=-.22;
+ // neck + head group
+ add(nova,new THREE.CylinderGeometry(.17,.20,.34,24),skin,0,1.12,0);
+ const neck=add(nova,new THREE.TorusGeometry(.27,.035,10,36),accentM,0,1.02,.08);neck.rotation.x=1.25;
+ const head=new THREE.Group();head.position.set(0,1.72,0);nova.add(head);
+ add(head,sph(.58),skin,0,0,0,.92,1.05,.95); // face
+ add(head,sph(.30),skin,0,-.42,.12,.9,.72,.8); // chin/jaw softness
+ add(head,sph(.11),skin,-.54,-.02,0,.45,.8,.6);add(head,sph(.11),skin,.54,-.02,0,.45,.8,.6); // ears
+ add(head,sph(.07),accentM,-.56,-.28,.03);add(head,sph(.07),accentM,.56,-.28,.03); // earrings
+ // hair: back mass, cap, fringe, side locks, bun
+ add(head,sph(.66),hairM,0,.10,-.20,1,1.18,.92);
+ add(head,sph(.60),hairM,0,.42,-.14,.98,.72,.94);
+ add(head,sph(.30),hairM,-.36,.48,.24,1,.55,.65);add(head,sph(.30),hairM,.34,.50,.24,1,.52,.65);add(head,sph(.28),hairM,0,.60,.20,1.2,.48,.65);
+ const lockL=add(head,cap(.17,.85),hairM,-.56,-.55,-.05);lockL.rotation.z=.08;
+ const lockR=add(head,cap(.17,.85),hairM,.56,-.55,-.05);lockR.rotation.z=-.08;
+ add(head,sph(.30),hairM,0,.78,-.28);
+ const tiara=add(head,new THREE.TorusGeometry(.50,.035,10,48),accentM,0,.48,.12);tiara.rotation.x=1.25;
+ add(head,sph(.09),accentM,0,.55,.52,1,1.25,.5);
+ // face features (front +z)
+ function eye(side){const g=new THREE.Group();g.position.set(.21*side,.08,.52);head.add(g);
+  add(g,sph(.115),white,0,0,0,1,1.18,.42);
+  add(g,sph(.062),M(0x3b1d12,.2),0,0,.045,1,1.15,.4);
+  add(g,sph(.030),dark,0,0,.075,1,1,.4);
+  add(g,sph(.018),new THREE.MeshBasicMaterial({color:0xffffff}),.025,.035,.095);
+  const lid=add(g,sph(.12),skin,0,.10,.015,1.05,.55,.45); // eyelid for blink
+  const brow=add(head,cap(.016,.15),hairM,.21*side,.29,.55);brow.rotation.z=Math.PI/2+side*.14;
+  return{group:g,lid}}
+ const eyeL=eye(-1),eyeR=eye(1);
+ add(head,sph(.055),skin2,0,-.12,.57,.75,1.25,.65); // nose
+ const mouth=add(head,sph(.11),lipM,0,-.34,.52,1.25,.42,.42);
+ const mouthIn=add(head,sph(.065),M(0x5c0f22,.5),0,-.35,.545,1.05,.25,.3);
+ add(head,sph(.11),cheekM,-.34,-.20,.47,1,.62,.25);add(head,sph(.11),cheekM,.34,-.20,.47,1,.62,.25);
+ const palettes={maroon:{dress:0x8f1032,hair:0x2b160f,accent:0xffc94d,rim:0x2dffaa},emerald:{dress:0x047857,hair:0x160f0a,accent:0xf6d365,rim:0x34d399},gold:{dress:0xb45309,hair:0x241105,accent:0xffe08a,rim:0xfbbf24}};
+ window.__nova3dSetColor=id=>{const p=palettes[id]||palettes.maroon;dressM.color.setHex(p.dress);hairM.color.setHex(p.hair);accentM.color.setHex(p.accent);rim.color.setHex(p.rim)};
+ try{window.__nova3dSetColor(JSON.parse(localStorage.getItem('novara_v1')||'{}').character||'maroon')}catch(e){}
+ function resize(){const r=host.getBoundingClientRect(),w=Math.max(220,r.width),h=Math.max(220,r.height);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ resize();addEventListener('resize',resize);
+ const clock=new THREE.Clock();let blinkT=2+Math.random()*2;
+ function tick(){requestAnimationFrame(tick);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta?.()||.016,.05);
+  const speaking=(window.__novaState==='SPEAKING');
+  nova.position.y=Math.sin(t*1.7)*.055;
+  nova.rotation.y=Math.sin(t*.55)*.20+(speaking?Math.sin(t*2.2)*.05:0);
+  head.rotation.z=Math.sin(t*.9)*.045;head.rotation.y=Math.sin(t*.7)*.10;
+  head.rotation.x=speaking?Math.sin(t*7)*.045:Math.sin(t*1.3)*.02;
+  // wave: right arm raises periodically + when speaking gestures
+  const wavePhase=t%7, waving=wavePhase<2.2;
+  const targetR=waving?-2.35:(speaking?-0.85+Math.sin(t*5)*.18:-.22);
+  armR.rotation.z+=(targetR-armR.rotation.z)*.08;
+  armR.userData.fore.rotation.z=waving?Math.sin(t*9)*.55:(speaking?Math.sin(t*6)*.25:0);
+  armL.rotation.z=.22+Math.sin(t*1.7)*.06+(speaking?Math.sin(t*5+1)*.12:0);
+  armL.userData.fore.rotation.z=speaking?Math.sin(t*6+2)*.2:0;
+  // blink
+  blinkT-=1/60;const blinking=blinkT<0&&blinkT>-.13;if(blinkT<-.13)blinkT=2.2+Math.random()*2.6;
+  const lidY=blinking?-.02:.10,eyeSY=blinking?.12:1;
+  [eyeL,eyeR].forEach(e=>{e.lid.position.y+=(lidY-e.lid.position.y)*.55;e.group.scale.y+=(eyeSY-e.group.scale.y)*.55});
+  // mouth speaking
+  const mo=speaking?.55+Math.abs(Math.sin(t*11))*.95:.42;
+  mouth.scale.y+=(mo-mouth.scale.y)*.45;mouthIn.scale.y=mouth.scale.y*.65;
+  ring1.rotation.z=t*.35;ring2.rotation.z=-t*.25;particles.rotation.y=t*.12;
+  renderer.render(scene,cam)}
+ tick();
+}
 </script>
 </body>
 </html>
