@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix2">
+<meta name="novara-version" content="20261225fix3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120733'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%23a78bfa' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -487,7 +487,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
       </div>
     </div>
   </div>
-  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix2 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix2 যোগ করে খুলুন।</small></footer>
+  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix3 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix3 যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -497,7 +497,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
   <div class="card panel">
     <div class="chattoolbar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding-top:4px">
       <b id="chatTitle" style="font-size:15px">New conversation</b>
-      <label style="font-weight:800;color:#8affd1">মডেল বেছে নিন:</label><select class="modelsel" id="chatModelSel" onchange="pickModel(this.value)" aria-label="Model"></select><span class="badge" id="chatModelBadge">—</span>
+      <label style="font-weight:800;color:#8affd1">মডেল বেছে নিন:</label><select class="modelsel" id="chatModelSel" onchange="pickModel(this.value)" aria-label="Model"></select><span class="badge" id="chatModelBadge">—</span><span class="badge soon" id="connChip">○ Not connected</span>
       <span style="flex:1"></span>
       <button class="btn ghost sm" onclick="newChat()">＋ New chat</button>
       <button class="btn ghost sm" onclick="go('history')">History</button>
@@ -714,6 +714,11 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=t=>esc(t)
+ .replace(/`([^`\n]+)`/g,"<code>$1</code>")
+ .replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>")
+ .replace(/__([^_\n]+)__/g,"<strong>$1</strong>")
+ .replace(/(^|[^*])\*([^\s*][^*\n]*[^\s*]|[^\s*])\*/g,"$1<em>$2</em>");
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const MODELS=[
  {id:"openrouter/auto",name:"OpenRouter Auto",desc:"সেরা available মডেল নিজে বেছে নেয়",icon:"◎"},
@@ -755,11 +760,19 @@ function seed(){return{
 }}
 let S;
 try{S=JSON.parse(localStorage.getItem("novara_v1"))||seed()}catch(e){S=seed()}
-/* migrate outdated pre-OpenRouter messages stored on device */
-try{let changed=false;(S.chats||[]).forEach(c=>(c.messages||[]).forEach(m=>{
- if(m.role!=="user"&&typeof m.text==="string"&&(/ব্যাকএন্ড সংযুক্ত|backend সংযুক্ত|আসল AI উত্তর দিতে হলে/.test(m.text))){
-  m.text="আসসালামু আলাইকুম 🌸 Real-time উত্তর পেতে Settings-এ OpenRouter API key বসান — উপরের 🔑 Connect OpenRouter বাটনে চাপ দিন। Key শুধু এই ব্রাউজারেই থাকবে ইনশাআল্লাহ।";changed=true}}));
- if(changed)localStorage.setItem("novara_v1",JSON.stringify(S))}catch(e){}
+/* migrate outdated pre-OpenRouter / backend messages stored on device (broad) */
+const OLD_MSG_RE=/ব্যাকএন্ড|backend|আসল (AI )?উত্তর|নিজে বানাতে পারছি না|এটা আমার সীমাবদ্ধতা|key বসালেই|API key বসান|Connect OpenRouter\*\* বাটনে/i;
+function migrateOldMessages(){
+ const connected=!!getKey();let changed=false;
+ (S.chats||[]).forEach(c=>(c.messages||[]).forEach(m=>{
+  if(m.role!=="user"&&typeof m.text==="string"&&OLD_MSG_RE.test(m.text)){
+   const repl=connected
+    ?"আসসালামু আলাইকুম স্যার 🌸 **OpenRouter Connected ✓** — এখন real-time কথা বলতে পারবেন ইনশাআল্লাহ। কী জানতে চান বলুন।"
+    :"আসসালামু আলাইকুম 🌸 Real-time উত্তর পেতে **Settings → 🔑 Connect OpenRouter** বাটনে চাপ দিয়ে API key বসান। Key শুধু এই ব্রাউজারেই থাকবে ইনশাআল্লাহ।";
+   if(m.text!==repl){m.text=repl;changed=true}}}));
+ if(changed)try{localStorage.setItem("novara_v1",JSON.stringify(S))}catch(e){}
+ return changed}
+try{migrateOldMessages()}catch(e){}
 if(!MODELS.some(m=>m.id===S.model))S.model="openrouter/auto";if(typeof S.customModel!=="string")S.customModel="";
 function save(){try{localStorage.setItem("novara_v1",JSON.stringify(S))}catch(e){toast("Storage full — export a backup")}}
 let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
@@ -827,18 +840,21 @@ function renderHome(){
  $("autosaveSwitch").classList.toggle("on",S.autosave);$("ttsState").textContent=S.tts?"On":"Off";
 }
 function renderChat(){
+ migrateOldMessages();
+ const connected=keyReady(); /* live check of saved key on every render */
  const c=S.chats.find(x=>x.id===S.activeChat);
- $("chatModelBadge").textContent=keyReady()?"● LIVE":"KEY NEEDED";
- $("chatModelBadge").className="badge "+(keyReady()?"ok":"soon");
- $("chatSub").textContent="Model: "+modelName(activeModelId())+(keyReady()?" · real-time via OpenRouter":" · API key সেট করলেই real-time");
- $("keyBanner").style.display=keyReady()?"none":"block";
+ $("chatModelBadge").textContent=connected?"● LIVE":"KEY NEEDED";
+ $("chatModelBadge").className="badge "+(connected?"ok":"soon");
+ const chip=$("connChip");if(chip){chip.textContent=connected?"✓ Connected":"○ Not connected";chip.className="badge "+(connected?"ok":"soon")}
+ $("chatSub").textContent="Model: "+modelName(activeModelId())+(connected?" · ✓ Connected · real-time via OpenRouter":" · API key সেট করলেই real-time");
+ $("keyBanner").style.display=connected?"none":"block";
  const sel=$("chatModelSel");sel.innerHTML=MODELS.map(m=>`<option value="${m.id}">${m.name}</option>`).join("")+(S.customModel?`<option value="${esc(S.customModel)}">${esc(S.customModel)}</option>`:"");
  sel.value=activeModelId();
  if(!c){$("chatBox").innerHTML='<div class="empty">Start a new conversation below.</div>';$("chatTitle").textContent="New conversation";return}
  $("chatTitle").textContent=c.title;
  $("chatBox").innerHTML=c.messages.map(m=>`
   <div class="msg ${m.role==="ai"?"ai":"me"}"><span class="mav">${m.role==="ai"?"N":esc((S.user.name||"U").charAt(0).toUpperCase())}</span>
-  <div class="mbody">${esc(m.text)}${m.action?actionCardHtml(m.action):""}<small>${m.role==="ai"?"Nova":"You"} · ${ago(m.time)}</small></div></div>`).join("");
+  <div class="mbody">${md(m.text)}${m.action?actionCardHtml(m.action):""}<small>${m.role==="ai"?"Nova":"You"} · ${ago(m.time)}</small></div></div>`).join("");
  $("chatBox").scrollTop=$("chatBox").scrollHeight;
 }
 function ensureChat(){let c=S.chats.find(x=>x.id===S.activeChat);
@@ -878,7 +894,7 @@ async function pushMsg(text){
    for(const line of lines){const t=line.trim();if(!t.startsWith("data:"))continue;
     const data=t.slice(5).trim();if(data==="[DONE]")continue;
     try{const j=JSON.parse(data);const d=j.choices?.[0]?.delta?.content||"";
-     if(d){out+=d;body.textContent=out;box.scrollTop=box.scrollHeight}}catch(e){}}}
+     if(d){out+=d;body.innerHTML=md(out);box.scrollTop=box.scrollHeight}}catch(e){}}}
   finish(out.trim()||"উত্তর খালি এসেছে। অন্য মডেল বেছে আবার চেষ্টা করুন।");
  }catch(e){
   if(e.name==="AbortError")finish((body.textContent&&!body.querySelector(".typing")?body.textContent+"\n":"")+"[থামানো হয়েছে]");
@@ -1075,7 +1091,7 @@ function saveKey(){const v=$("apiKeyInput").value.trim();
  if(!v.startsWith("sk-or-"))return toast("এটা OpenRouter key মনে হচ্ছে না (sk-or- দিয়ে শুরু হয়)");
  try{localStorage.setItem(KEY_LS,v)}catch(e){return toast("Storage full")}
  $("apiKeyInput").type="password";$("keyViewBtn").textContent="Show";
- renderAll();toast("✓ Key সেভ হয়েছে — শুধু এই ব্রাউজারে")}
+ migrateOldMessages();renderAll();toast("✓ Connected — Key সেভ হয়েছে, Chat-এ real-time চলবে")}
 async function testKey(){const v=$("apiKeyInput").value.trim();
  const key=(v&&!v.startsWith("•"))?v:getKey();
  if(!key)return toast("আগে key বসান");
@@ -1087,7 +1103,7 @@ async function testKey(){const v=$("apiKeyInput").value.trim();
   else $("keyStatus").textContent="✗ Key গ্রহণ হয়নি ("+r.status+")। নতুন key তৈরি করে আবার বসান।";
  }catch(e){$("keyStatus").textContent="✗ Network সমস্যা। Internet যাচাই করে আবার Test করুন।"}}
 function deleteKey(){if(!confirm("এই ব্রাউজার থেকে API key মুছে ফেলবেন?"))return;
- try{localStorage.removeItem(KEY_LS)}catch(e){}renderAll();toast("Key মুছে ফেলা হয়েছে")}
+ try{localStorage.removeItem(KEY_LS)}catch(e){}migrateOldMessages();renderAll();toast("Key মুছে ফেলা হয়েছে")}
 function saveCustomModel(){S.customModel=$("customModel").value.trim();save();renderAll();
  toast(S.customModel?"Custom model: "+S.customModel:"Custom model খালি — সিলেক্ট করা মডেল চলবে")}
 function saveProfile(){S.user.name=$("setName").value.trim()||"Friend";
@@ -1214,6 +1230,10 @@ function renderAll(){renderHome();renderChat();renderWorkspace();renderHistory()
   requestAnimationFrame(draw)}
  draw()})();
 
+/* live key sync: other tab / returning to page */
+addEventListener("storage",e=>{if(e.key===KEY_LS||e.key==="novara_v1"){try{if(e.key==="novara_v1"&&e.newValue)S=JSON.parse(e.newValue)}catch(err){}migrateOldMessages();renderAll()}});
+addEventListener("focus",()=>{migrateOldMessages();renderChat();renderSettings()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){migrateOldMessages();renderChat()}});
 save();renderAll();
 
 function connectOpenRouter(){go('settings');setTimeout(()=>{const el=document.getElementById('apiKeyPanel');el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');document.getElementById('apiKeyInput').focus();setTimeout(()=>el.classList.remove('flash'),2600)},80)}
