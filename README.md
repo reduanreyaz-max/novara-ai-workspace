@@ -1,46 +1,45 @@
-# NOVARA AI — Modular AI Workspace
+# NOVARA AI — Avatar Command
 
-Premium, mobile-first AI workspace (Jarvis-style Nova Core, deep purple / black / white glass theme).
-Phase 1 foundation, built from Design 3 (Bento Dashboard).
+Premium mobile-first AI workspace: neon green/cyan HUD, particle avatar core,
+voice companion home and a floating ghost assistant (inside the website only).
 
 **Live site:** https://reduanreyaz-max.github.io/novara-ai-workspace/
 
-## Phase 1 — what really works now
+## What really works now
 
-Everything below runs in the browser and persists in `localStorage` on the user's device.
-Nothing is uploaded anywhere, and no API keys exist in the frontend.
+- **Real-time AI chat** via OpenRouter with the user's own API key.
+  Settings → OpenRouter API Key: paste key, Save, Test connection.
+  The key is stored **only in that browser** (`localStorage`), never committed,
+  never included in backup exports. Replies stream token-by-token; Stop button included.
+- **Model selector** — OpenRouter Auto / Free / Gemini 2.5 Flash / Pro /
+  DeepSeek V3 Free, plus a custom model ID field.
+- **Voice companion** — mic button (bottom center) uses the Web Speech API
+  (Bengali/English) where the browser supports it; spoken-reply (TTS) toggle.
+- **Home HUD** — particle sphere, greeting + live date/time, real local stats
+  (model, key status, projects, files, chats), weather card (Open-Meteo,
+  location with permission, Dhaka fallback), Screen / Memories / Language tiles,
+  Planner / Coder / Research / QA prompt presets.
+- **Connect Center** — TikTok, Gmail, Messenger, WhatsApp, YouTube, GitHub cards
+  with honest `Not connected` / `Setup required` status and setup guides.
+  Each needs official OAuth/backend and user approval before any sending,
+  posting or repo change. Nothing is fake-connected.
+- **Workspace** — projects, file explorer, code editor (line numbers, auto-save,
+  import/download), conversation history, memory notes, admin dashboard with
+  real local counts, settings, JSON backup export/import, erase local data.
+- **Bottom nav** — Home · Chat · Mic · Settings · Updates.
 
-- **Home / Bento Dashboard** — animated Nova Core, quick actions, live workspace stats
-- **AI Chat UI** — conversations saved locally with full history.
-  ⚠️ The AI backend is **not connected yet**, so Nova honestly says so instead of faking answers.
-- **Model Selector** — Gemini Flash / Gemini Pro / OpenRouter Auto / OpenRouter Free preference,
-  clearly marked "BACKEND SOON"
-- **Project Workspace** — create, rename, delete projects with progress
-- **File Explorer + Code Editor** — create, import (text, ≤1 MB), edit with line numbers,
-  auto-save, download real files, delete
-- **Conversation History + Memory Notes** — search, reopen, delete
-- **Admin Dashboard** — real local counts (projects, files, chats, storage), no invented numbers
-- **Settings** — profile, language, auto-save, notifications preference,
-  export/import JSON backup, erase local data
-- **Auth UI** — local demo profile only, clearly labelled; no password leaves the device
+## Honest limits
 
-## Coming soon (designed extension points, not fake buttons)
-
-AI Model Router (Gemini + OpenRouter, server-side keys) · Coding Agent ·
-GitHub Integration · Background Jobs · Browser Testing ·
-Multi-Agent Orchestration · Account Sync · Knowledge Base
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- The website **cannot control the phone or TikTok**; the ghost assistant
+  helps only inside this website.
+- Voice input depends on browser support (Chrome recommended).
+- Account sync, server backend and Connect Center OAuth integrations are
+  Coming Soon — clearly labelled, no fake buttons.
 
 ## Run locally
 
-Open `index.html` in any browser, or:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
+Open `index.html` in any browser, or `python3 -m http.server 8000`.
 
 ## Deploy
 
-GitHub Pages via `.github/workflows/pages.yml` (push to `main` deploys automatically).
+GitHub Pages from `main` branch root.
