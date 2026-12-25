@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix9-photo">
+<meta name="novara-version" content="20261225fix10-refhero">
 <link rel="icon" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -368,16 +368,17 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 
 /* character + themes fix6 */
 .avatar-stage{position:relative}
-#novaPhoto{position:absolute;inset:6% 12%;z-index:2;pointer-events:none;animation:novaFloat 4.5s ease-in-out infinite}
-#novaPhoto img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;
- -webkit-mask-image:radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,rgba(0,0,0,.72) 68%,transparent 88%);
- mask-image:radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,rgba(0,0,0,.72) 68%,transparent 88%);
- filter:saturate(1.08) drop-shadow(0 0 22px rgba(45,255,170,.35))}
+#novaPhoto{position:absolute;inset:-7% -24% -4%;z-index:2;pointer-events:none;animation:novaFloat 5.5s ease-in-out infinite;transform:translate3d(var(--px,0),var(--py,0),0)}
+#novaPhoto::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 52%,rgba(2,10,7,.55) 82%,rgba(2,10,7,.96) 100%),linear-gradient(180deg,rgba(2,10,7,.45),transparent 22%,transparent 68%,rgba(2,10,7,.97));mix-blend-mode:normal}
+#novaPhoto img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;border:0;border-radius:0;
+ -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 44%,#000 58%,rgba(0,0,0,.78) 76%,transparent 98%);
+ mask-image:radial-gradient(ellipse 78% 82% at 50% 44%,#000 58%,rgba(0,0,0,.78) 76%,transparent 98%);
+ filter:saturate(1.1) contrast(1.03) drop-shadow(0 0 26px rgba(45,255,170,.28))}
 @keyframes novaFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.015)}}
 .charpick .thumb{width:52px;height:52px;border-radius:50%;display:block;margin:0 auto 5px;object-fit:cover;object-position:center 18%;
  -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 92%);mask-image:radial-gradient(circle,#000 62%,transparent 92%)}
 .charpick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:3}
-.charpick button{width:74px;padding:6px;border-radius:16px;border:2px solid var(--line);background:rgba(3,20,14,.75);color:var(--txt);font-size:11px;font-weight:700}
+.charpick button{width:68px;padding:6px;border-radius:16px;border:2px solid var(--line);background:rgba(3,20,14,.75);color:var(--txt);font-size:11px;font-weight:700}
 
 .charpick button.on{border-color:var(--vio2);box-shadow:0 0 18px rgba(0,230,150,.55)}
 .themepick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -573,7 +574,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
       </div>
     </div>
   </div>
-  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix9-photo · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix9-photo যোগ করে খুলুন।</small></footer>
+  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix10-refhero · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix10-refhero যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -1168,7 +1169,7 @@ function renderAdmin(){
  $("soonList").innerHTML=SOON.map(s=>`<div class="soon"><div><b>${s[0]}</b><p>${s[1]}</p></div><span class="badge soon">COMING SOON</span></div>`).join("");
 }
 
-const CHARACTERS={maroon:{name:"মেরুন Nova"},emerald:{name:"সবুজ Nova"},gold:{name:"সোনালি Nova"}};
+const CHARACTERS={maroon:{name:"মেরুন Nova"},purple:{name:"বেগুনি Nova"},emerald:{name:"সবুজ Nova"},gold:{name:"সোনালি Nova"}};
 function applyLook(){
  if(!CHARACTERS[S.character])S.character="maroon";
  if(S.theme!=="bw")S.theme="color";
@@ -1179,6 +1180,7 @@ function applyLook(){
  ["charPickHome","charPickSettings"].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
  const tc=$("themeColor"),tb=$("themeBW");if(tc)tc.classList.toggle("on",S.theme==="color");if(tb)tb.classList.toggle("on",S.theme==="bw");
 }
+document.addEventListener("pointermove",e=>{const st=document.querySelector(".avatar-stage");if(!st)return;const r=st.getBoundingClientRect();if(e.clientY<r.top-80||e.clientY>r.bottom+80)return;const x=((e.clientX-r.left)/r.width-.5)*10,y=((e.clientY-r.top)/r.height-.5)*7;st.style.setProperty("--px",x.toFixed(1)+"px");st.style.setProperty("--py",y.toFixed(1)+"px")},{passive:true});
 function setCharacter(id){S.character=id;save();applyLook();toast("Nova character: "+CHARACTERS[id].name)}
 function setTheme(t){S.theme=t;save();applyLook();toast(t==="bw"?"সাদা-কালো interface চালু":"কালার interface চালু")}
 function renderSettings(){applyLook();
