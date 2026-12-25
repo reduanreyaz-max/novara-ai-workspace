@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix4">
+<meta name="novara-version" content="20261225fix5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120733'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%23a78bfa' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -337,6 +337,32 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 .actioncard input{width:100%;margin:0 0 10px;background:rgba(3,20,14,.85);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:0;font-size:16px;color:var(--txt)}
 .cmdex{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cmdex button{padding:9px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(5,36,26,.7);color:#8affd1;font-size:12.5px;font-weight:700;text-align:left}
 .cmdhint{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:10px;text-align:center}.field select,.field input{font-size:16px}input[type=range]{width:100%;accent-color:#00e676;height:34px}.voicegrid{display:grid;gap:12px}.voicepresets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.voicepreset{padding:15px 10px;border-radius:16px;border:1px solid var(--line);background:rgba(3,20,14,.8);color:var(--txt);font-size:16px;font-weight:800;cursor:pointer}.voicepreset small{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--mut)}.voicepreset.on{border-color:#00e676;background:linear-gradient(135deg,rgba(0,230,118,.28),rgba(0,191,255,.18));box-shadow:0 0 18px rgba(0,230,118,.35)}.voicegrid label{font-size:13px;font-weight:700;color:var(--mut)}.contactrow{display:grid;gap:10px}.contactrow input,.contactrow textarea{background:rgba(3,20,14,.8);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;font-size:16px}
+
+/* Archer-style home */
+.transcript{padding:14px 16px;margin-bottom:14px}
+.transcript h3{font-size:12px;letter-spacing:.18em;color:#2dffaa;margin-bottom:10px}
+.tline{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.tline b{flex:0 0 52px;color:#8affd1}.tline.nova b{color:#7dd3fc}.tline span{color:var(--txt);word-break:break-word}
+.nodecol{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.node{position:relative;padding:12px 6px;border-radius:16px;border:1px solid var(--line2);background:rgba(3,20,14,.75);color:var(--txt);font-weight:800;font-size:13px;cursor:pointer}
+.node small{display:block;color:var(--mut);font-size:10.5px;font-weight:600;margin-top:3px}
+.node::after{content:"";position:absolute;top:50%;width:22px;height:2px;background:linear-gradient(90deg,transparent,#2dffaa)}
+.nodecol.left .node::after{right:-23px}.nodecol.right .node::after{left:-23px;transform:scaleX(-1)}
+.node i{position:absolute;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#2dffaa;box-shadow:0 0 12px #2dffaa}
+.nodecol.left .node i{right:-26px}.nodecol.right .node i{left:-26px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.statebar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.statepill{padding:10px 20px;border-radius:999px;border:1px solid var(--line2);font-weight:900;letter-spacing:.14em;font-size:13px;color:#8affd1;background:rgba(3,20,14,.8)}
+.statepill.listening{color:#fda4af;border-color:#fb7185}.statepill.thinking{color:#fcd34d;border-color:#f59e0b}.statepill.speaking{color:#7dd3fc;border-color:#38bdf8}
+.stopall{padding:10px 18px;border-radius:999px;border:1px solid #fb7185;background:rgba(80,10,25,.55);color:#fecdd3;font-weight:900;cursor:pointer}
+.taskrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.taskrow input[type=text]{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--txt);font-size:16px}
+.taskrow.done input[type=text]{text-decoration:line-through;color:var(--mut)}
+.taskrow input[type=checkbox]{width:22px;height:22px;accent-color:#00e676;flex:0 0 auto}
+.taskdel{background:none;border:0;color:#fda4af;font-size:18px;cursor:pointer}
+.headlinks{display:grid;gap:10px;margin-top:12px}
+.headlinks a{display:flex;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(3,20,14,.7);color:var(--txt);text-decoration:none;font-weight:700}
+.headlinks a span{color:#2dffaa}
 </style>
 </head>
 <body>
@@ -355,19 +381,32 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 <!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="hud-status"><span class="pill"><i></i><span id="sysPill">SYSTEM ACTIVE</span></span><span class="ver">NOVARA · V2</span></div>
+  <div class="card transcript" onclick="go('chat')" role="button" aria-label="Open chat">
+    <h3>🎙️ TRANSCRIPT · শেষ কথা</h3>
+    <div class="tline"><b>You</b><span id="transcriptYou">এখনো কিছু বলেননি — Mic চাপ দিয়ে বলুন স্যার 🌸</span></div>
+    <div class="tline nova"><b>Nova</b><span id="transcriptNova">আসসালামু আলাইকুম স্যার, আমি শুনছি ইনশাআল্লাহ।</span></div>
+  </div>
   <div class="card hud">
     <div class="hud-grid">
-      <div class="hud-col">
-        <div class="hud-stat"><small>MODEL</small><b id="hudModel">—</b></div>
-        <div class="hud-stat"><small>API KEY</small><b id="hudKey" class="off">NOT SET</b></div>
-        <div class="hud-stat"><small>PROJECTS</small><b id="hsProjects">—</b></div>
+      <div class="nodecol left">
+        <button class="node" onclick="go('history')"><i></i>✦ Memory<small>হিস্ট্রি ও নোট</small></button>
+        <button class="node" onclick="go('chat')"><i></i>💬 Chat<small>Real-time কথা</small></button>
       </div>
       <div class="avatar-stage"><canvas id="core" width="700" height="700" aria-label="Nova particle avatar"></canvas></div>
-      <div class="hud-col">
-        <div class="hud-stat"><small>FILES</small><b id="hsFiles">—</b></div>
-        <div class="hud-stat"><small>CHATS</small><b id="hsChats">—</b></div>
-        <div class="hud-stat"><small>STATUS</small><b id="hudStatus" class="on">READY</b></div>
+      <div class="nodecol right">
+        <button class="node" onclick="goSoul()"><i></i>🌸 Soul<small>কণ্ঠ ও স্বভাব</small></button>
+        <button class="node" onclick="go('settings')"><i></i>⚙️ Settings<small>Key ও সেটিংস</small></button>
       </div>
+    </div>
+    <div class="statebar"><span class="statepill" id="novaState">● READY</span>
+      <button class="stopall" onclick="stopAll()">■ Stop</button></div>
+    <div class="statgrid">
+      <div class="hud-stat"><small>MODEL</small><b id="hudModel">—</b></div>
+      <div class="hud-stat"><small>API KEY</small><b id="hudKey" class="off">NOT SET</b></div>
+      <div class="hud-stat"><small>STATUS</small><b id="hudStatus" class="on">READY</b></div>
+      <div class="hud-stat"><small>PROJECTS</small><b id="hsProjects">—</b></div>
+      <div class="hud-stat"><small>FILES</small><b id="hsFiles">—</b></div>
+      <div class="hud-stat"><small>CHATS</small><b id="hsChats">—</b></div>
     </div>
     <div class="hud-name"><div class="eyebrow" id="greetEyebrow" style="justify-content:center;margin-top:6px">GOOD EVENING</div>
     <h2>আসসালামু আলাইকুম, <span id="welcomeName">Reduan</span></h2>
@@ -409,6 +448,23 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
     <button class="tile" onclick="screenInfo()"><span class="tic">▣</span><b>Screen</b><small>ওয়েবসাইটের ভিতরে সাহায্য</small></button>
     <button class="tile" onclick="go('history')"><span class="tic">✦</span><b>Memories</b><small>হিস্ট্রি ও নোট</small></button>
     <button class="tile" onclick="go('settings')"><span class="tic">文A</span><b>Language</b><small>বাংলা / English</small></button>
+  </div>
+
+  <div class="card panel" style="margin-top:14px"><h3>✅ Today Tasks · আজকের কাজ</h3>
+    <p class="psub">নিজের কাজ লিখুন, টিক দিন, বদলান — শুধু এই ফোনেই সেভ থাকে।</p>
+    <div id="taskList"></div>
+    <form onsubmit="return addTask(event)" style="display:flex;gap:10px;margin-top:12px">
+      <input id="taskInput" placeholder="নতুন কাজ লিখুন…" autocomplete="off" style="flex:1;min-width:0;background:rgba(3,20,14,.8);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;font-size:16px;color:var(--txt)">
+      <button class="btn sm" type="submit">যোগ করুন</button></form>
+  </div>
+  <div class="card panel" style="margin-top:14px"><h3>📰 Today Headlines · আজকের খবর</h3>
+    <p class="psub">এখানে বানানো খবর নেই স্যার — চাপ দিলে Google News-এ আসল লাইভ খবর খুলবে ইনশাআল্লাহ।</p>
+    <div class="headlinks">
+      <a target="_blank" rel="noopener" href="https://news.google.com/search?q=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20%E0%A6%86%E0%A6%9C%E0%A6%95%E0%A7%87%E0%A6%B0%20%E0%A6%96%E0%A6%AC%E0%A6%B0&hl=bn&gl=BD&ceid=BD:bn">🇧🇩 বাংলাদেশের আজকের খবর <span>Google News ↗</span></a>
+      <a target="_blank" rel="noopener" href="https://news.google.com/search?q=technology%20AI%20news%20today&hl=en&gl=BD&ceid=BD:en">🤖 প্রযুক্তি ও AI খবর <span>Google News ↗</span></a>
+      <a target="_blank" rel="noopener" href="https://news.google.com/search?q=%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE%E0%A6%B0%20%E0%A6%96%E0%A6%AC%E0%A6%B0%20%E0%A6%86%E0%A6%9C&hl=bn&gl=BD&ceid=BD:bn">⚽ খেলার খবর <span>Google News ↗</span></a>
+      <a target="_blank" rel="noopener" href="https://news.google.com/search?q=Bangladesh%20weather%20today&hl=en&gl=BD&ceid=BD:en">🌤️ আবহাওয়ার খবর <span>Google News ↗</span></a>
+    </div>
   </div>
 
   <div class="bento">
@@ -487,7 +543,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
       </div>
     </div>
   </div>
-  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix4 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix4 যোগ করে খুলুন।</small></footer>
+  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix5 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix5 যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -761,6 +817,7 @@ function seed(){return{
  chats:[{id:"c1",title:"Welcome to Nova",model:"openrouter/auto",updated:Date.now()-120000,messages:[
    {role:"ai",text:"আসসালামু আলাইকুম! আমি Nova — NOVARA AI-এর সহকারী। Settings-এ OpenRouter API key বসালেই আমি এখানে real-time উত্তর দেবো ইনশাআল্লাহ। প্রজেক্ট, ফাইল আর হিস্ট্রি এই ডিভাইসেই থাকে।",time:Date.now()-120000}]}],
  memory:[{id:"m1",text:"ব্যবহারকারী বাংলায় কথা বলতে পছন্দ করেন।",time:Date.now()-86400000}],
+ tasks:[{id:"t1",text:"NOVARA-তে মহিলা কণ্ঠ টেস্ট করা",done:false},{id:"t2",text:"আজকের ভিডিওর ভয়েস দেওয়া",done:false}],
  activeProject:"p1",activeFile:"f1",activeChat:"c1"
 }}
 let S;
@@ -879,7 +936,7 @@ async function pushMsg(text){
  const cmd=parseCommand(text);
  if(cmd){finish(cmd.reply,cmd.action);return}
  if(!keyReady()){finish("আসসালামু আলাইকুম "+(S.user.name||"")+" 🌸 Real-time উত্তর পেতে আগে Settings-এ OpenRouter API key বসান। Key শুধু এই ব্রাউজারেই থাকবে ইনশাআল্লাহ। তারপর আবার জিজ্ঞেস করুন।");go("settings");return}
- $("stopBtn").style.display="inline-flex";$("hudStatus")&&($("hudStatus").textContent="THINKING");
+ $("stopBtn").style.display="inline-flex";setNovaState("THINKING");
  streamAbort=new AbortController();
  try{
   const history=c.messages.slice(0,-1).slice(-20).map(m=>({role:m.role==="ai"?"assistant":"user",content:m.text}));
@@ -904,7 +961,7 @@ async function pushMsg(text){
  }catch(e){
   if(e.name==="AbortError")finish((body.textContent&&!body.querySelector(".typing")?body.textContent+"\n":"")+"[থামানো হয়েছে]");
   else finish("দুঃখিত স্যার 🌸 "+e.message);
- }finally{streamAbort=null;$("stopBtn").style.display="none";const h=$("hudStatus");if(h)h.textContent="READY"}
+ }finally{streamAbort=null;$("stopBtn").style.display="none";if(!window.speechSynthesis||!speechSynthesis.speaking)setNovaState("READY")}
 }
 /* Command actions — action card + user tap Open (browser popup rules); no auto-send/call */
 function bnDigits(t){return String(t).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))}
@@ -1198,7 +1255,10 @@ function speak(text){if(!window.speechSynthesis){toast("এই browser-এ voice
  const u=new SpeechSynthesisUtterance(clean);
  u.lang=(S.lang==="en")?"en-US":"bn-BD";u.rate=S.voiceRate||.95;u.pitch=S.voicePitch||1.05;
  const v=pickVoice();
- if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u)}
+ if(v){u.voice=v;u.lang=v.lang}
+ u.onstart=()=>setNovaState("SPEAKING");
+ u.onend=()=>setNovaState("READY");u.onerror=()=>setNovaState("READY");
+ speechSynthesis.speak(u)}
 function contactDigits(){return ($("contactNum").value||"").replace(/\D/g,"")}
 function openWhatsApp(){const n=contactDigits();if(n.length<10)return toast("আগে সঠিক নম্বর লিখুন স্যার");
  if(!confirm("WhatsApp খুলবে, মেসেজ আপনি নিজে পাঠাবেন। খুলবো?"))return;
@@ -1216,14 +1276,14 @@ function startVoice(){
  let finalText="";
  recog.onstart=()=>{document.body.classList.add("listening");
   $("micBtn").classList.add("listening");$("micLabel").textContent="শুনছি…";
-  $("voiceBtn").textContent="🔴 শুনছি… থামাতে চাপ দিন";const h=$("hudStatus");if(h)h.textContent="LISTENING"};
+  $("voiceBtn").textContent="🔴 শুনছি… থামাতে চাপ দিন";setNovaState("LISTENING")};
  recog.onresult=e=>{let interim="";
   for(const r of e.results){if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript}
-  $("heroInput").value=finalText||interim};
+  $("heroInput").value=finalText||interim;const ty=$("transcriptYou");if(ty&&(finalText||interim))ty.textContent=finalText||interim};
  recog.onerror=e=>{toast(e.error==="not-allowed"?"Mic অনুমতি দিন browser settings থেকে":"Voice সমস্যা: "+e.error)};
  recog.onend=()=>{document.body.classList.remove("listening");
   $("micBtn").classList.remove("listening");$("micLabel").textContent="Mic";
-  $("voiceBtn").textContent="🎙️ কথা বলুন";const h=$("hudStatus");if(h)h.textContent="READY";
+  $("voiceBtn").textContent="🎙️ কথা বলুন";setNovaState("READY");
   recog=null;const v=finalText.trim()||$("heroInput").value.trim();
   if(v){$("heroInput").value="";go("chat");pushMsg(v)}};
  try{recog.start()}catch(e){toast("Voice শুরু করা যায়নি");recog=null}}
@@ -1241,7 +1301,38 @@ function loadWeather(){$("weatherDesc").textContent="আবহাওয়া �
  navigator.geolocation.getCurrentPosition(
   pos=>fetchWeather(pos.coords.latitude.toFixed(3),pos.coords.longitude.toFixed(3),"আপনার এলাকা").catch(fallback),
   fallback,{timeout:6000})}
-function renderAll(){renderHome();renderChat();renderWorkspace();renderHistory();renderAdmin();renderSettings()}
+function setNovaState(st){
+ const pill=$("novaState"),h=$("hudStatus");
+ if(pill){pill.textContent="● "+st;pill.className="statepill "+st.toLowerCase()}
+ if(h)h.textContent=st}
+function stopAll(){
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(recog){try{recog.stop()}catch(e){}}
+ if(streamAbort)streamAbort.abort();
+ setNovaState("READY");toast("■ থামানো হয়েছে স্যার")}
+function goSoul(){go("settings");setTimeout(()=>{const el=$("presetFemale");if(el)el.scrollIntoView({block:"center",behavior:"smooth"})},250)}
+function renderTranscript(){
+ const c=S.chats.find(x=>x.id===S.activeChat)||[...S.chats].sort((a,b)=>b.updated-a.updated)[0];
+ if(!c||!c.messages.length)return;
+ const you=[...c.messages].reverse().find(m=>m.role!=="ai");
+ const nova=[...c.messages].reverse().find(m=>m.role==="ai"&&m.text);
+ if(you&&$("transcriptYou"))$("transcriptYou").textContent=you.text.slice(0,220);
+ if(nova&&$("transcriptNova"))$("transcriptNova").textContent=nova.text.replace(/[*#`]/g,"").slice(0,220)}
+function renderTasks(){
+ if(!Array.isArray(S.tasks))S.tasks=[];
+ const el=$("taskList");if(!el)return;
+ el.innerHTML=S.tasks.length?S.tasks.map(t=>`<div class="taskrow ${t.done?"done":""}">
+  <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')" aria-label="Done">
+  <input type="text" value="${esc(t.text)}" onchange="editTask('${t.id}',this.value)" aria-label="Task">
+  <button class="taskdel" onclick="deleteTask('${t.id}')" aria-label="Delete">✕</button></div>`).join("")
+  :'<p class="psub" style="margin-top:10px">আজকের কাজ এখনো যোগ হয়নি — নিচে লিখে যোগ করুন স্যার 🌸</p>'}
+function addTask(e){e.preventDefault();const v=$("taskInput").value.trim();if(!v)return false;
+ if(!Array.isArray(S.tasks))S.tasks=[];
+ S.tasks.push({id:uid(),text:v,done:false});$("taskInput").value="";save();renderTasks();return false}
+function toggleTask(id){const t=(S.tasks||[]).find(x=>x.id===id);if(t){t.done=!t.done;save();renderTasks()}}
+function editTask(id,v){const t=(S.tasks||[]).find(x=>x.id===id);if(t&&v.trim()){t.text=v.trim();save()}renderTasks()}
+function deleteTask(id){S.tasks=(S.tasks||[]).filter(x=>x.id!==id);save();renderTasks()}
+function renderAll(){renderHome();renderChat();renderWorkspace();renderHistory();renderAdmin();renderSettings();renderTranscript();renderTasks()}
 
 /* Avatar particle core */
 (function(){const cv=$("core"),ctx=cv.getContext("2d");let t=0;

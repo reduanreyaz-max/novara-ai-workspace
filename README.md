@@ -17,6 +17,10 @@ voice companion home and a floating ghost assistant (inside the website only).
   (Bengali/English) where the browser supports it; spoken-reply (TTS) toggle, Male/Female voice preset buttons
   (female prefers a female-named device voice, otherwise raises pitch;
   the site can only use voices already on the device/browser).
+- **Archer-style home** — transcript panel (last You/Nova), Memory/Chat/Soul/
+  Settings side nodes connected to the particle core, READY/LISTENING/
+  THINKING/SPEAKING state pill with Stop button, editable Today Tasks
+  (local), Today Headlines links opening Google News (no fake headlines).
 - **Home HUD** — particle sphere, greeting + live date/time, real local stats
   (model, key status, projects, files, chats), weather card (Open-Meteo,
   location with permission, Dhaka fallback), Screen / Memories / Language tiles,
