@@ -321,6 +321,10 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
  background:linear-gradient(180deg,rgba(6,78,59,.92),rgba(3,30,22,.92));color:#8affd1;
  font-size:11px;font-weight:800;letter-spacing:.22em;box-shadow:4px 0 18px rgba(0,230,150,.3)}
 #connectEdge:hover{color:#fff}
+
+.connectbig{display:block;width:100%;text-align:center;padding:17px;border-radius:18px;background:linear-gradient(135deg,#00e676,#00b0ff);color:#02150d;font-weight:900;font-size:17px;box-shadow:0 12px 30px rgba(0,230,150,.45);margin:14px 0}
+.connectbig small{display:block;font-weight:700;font-size:12.5px;margin-top:4px}
+.keypanel{scroll-margin-top:150px}.keypanel.flash{outline:3px solid #2dffaa;box-shadow:0 0 34px rgba(0,230,150,.7)}
 </style>
 </head>
 <body>
@@ -371,7 +375,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
     </div>
     <div class="herostats"><span>MODEL<b id="hsModel">—</b></span><span>KEY<b id="hsKey">Not set</b></span></div>
   </div>
-  <div class="agentgrid">
+  <button class="connectbig" onclick="connectOpenRouter()">🔑 Connect OpenRouter<small>API Key বসালেই Real-time AI Chat চালু হবে</small></button><div class="agentgrid">
     <button class="agent" onclick="quickAsk('Planner হিসেবে পরিকল্পনা করো: ')"><span class="badge ok">PROMPT</span><span class="aic">◎</span><b>Planner</b><small>Strategy &amp; roadmaps</small></button>
     <button class="agent" onclick="quickAsk('Coder হিসেবে কোড লিখো: ')"><span class="badge ok">PROMPT</span><span class="aic">&lt;/&gt;</span><b>Coder</b><small>Build &amp; debug help</small></button>
     <button class="agent" onclick="quickAsk('Research করে বুঝিয়ে বলো: ')"><span class="badge ok">PROMPT</span><span class="aic">⌕</span><b>Research</b><small>Search &amp; insight</small></button>
@@ -469,11 +473,11 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 <!-- ============ CHAT ============ -->
 <section class="view" id="view-chat">
   <div class="vhead"><h2>AI <span>Chat</span></h2><p id="chatSub">Nova is ready.</p></div>
-  <div class="notice" id="keyBanner">API key সেট করা নেই। Settings-এ গিয়ে OpenRouter API key বসান, তাহলেই real-time চ্যাট চালু হবে। <button class="btn sm" style="margin-left:8px" onclick="go('settings')">Key সেট করুন →</button></div>
+  <div class="notice" id="keyBanner">API key সেট করা নেই। Settings-এ গিয়ে OpenRouter API key বসান, তাহলেই real-time চ্যাট চালু হবে। <button class="btn sm" style="margin-left:8px" onclick="connectOpenRouter()">🔑 Connect OpenRouter →</button></div>
   <div class="card panel">
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
       <b id="chatTitle" style="font-size:15px">New conversation</b>
-      <select class="modelsel" id="chatModelSel" onchange="pickModel(this.value)" aria-label="Model"></select><span class="badge" id="chatModelBadge">—</span>
+      <label style="font-weight:800;color:#8affd1">মডেল বেছে নিন:</label><select class="modelsel" id="chatModelSel" onchange="pickModel(this.value)" aria-label="Model"></select><span class="badge" id="chatModelBadge">—</span>
       <span style="flex:1"></span>
       <button class="btn ghost sm" onclick="newChat()">＋ New chat</button>
       <button class="btn ghost sm" onclick="go('history')">History</button>
@@ -556,7 +560,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 
 <!-- ============ SETTINGS ============ -->
 <section class="view" id="view-settings">
-  <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div>
+  <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div><button class="connectbig" onclick="connectOpenRouter()">🔑 Connect OpenRouter API Key<small>১) Key নিন ২) নিচে Paste করুন ৩) Save → Test</small></button>
   <div class="card panel"><h3>Profile</h3><p class="psub">Shown in the welcome greeting and chat.</p>
     <div class="field"><label>DISPLAY NAME</label><input id="setName" placeholder="Your name"></div>
     <div class="field"><label>EMAIL (LOCAL DEMO ONLY)</label><input id="setEmail" type="email" placeholder="you@example.com"></div>
@@ -564,7 +568,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
       <select id="setLang"><option value="bn">বাংলা (Bengali)</option><option value="en">English</option><option value="mix">বাংলা + English</option></select></div>
     <button class="btn" onclick="saveProfile()">Save profile</button>
   </div>
-  <div class="card panel"><h3>🔑 OpenRouter API Key</h3>
+  <div class="card panel keypanel" id="apiKeyPanel"><h3>🔑 Connect OpenRouter API Key</h3><button class="connectbig" onclick="window.open('https://openrouter.ai/keys','_blank')">🔑 OpenRouter থেকে FREE API Key নিন<small>চাপ দিন → Login → Create Key → Copy করুন</small></button><p class="psub"><b>টাকা লাগবে?</b> Key বানাতে টাকা লাগে না। Free মডেল বেছে নিলে ফ্রি চ্যাট করা যায়। Paid মডেল ব্যবহার করলে OpenRouter ব্যালেন্স থেকে খরচ হবে।</p>
     <p class="psub">Real-time চ্যাটের জন্য আপনার নিজের key লাগবে। Key শুধু এই ব্রাউজারেই সেভ থাকে — সার্ভারে যায় না, কোডে থাকে না, backup export-এও যায় না।</p>
     <ol class="keysteps">
       <li><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> -এ গিয়ে লগইন করুন</li>
@@ -1107,6 +1111,8 @@ function renderAll(){renderHome();renderChat();renderWorkspace();renderHistory()
  draw()})();
 
 save();renderAll();
+
+function connectOpenRouter(){go('settings');setTimeout(()=>{const el=document.getElementById('apiKeyPanel');el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');document.getElementById('apiKeyInput').focus();setTimeout(()=>el.classList.remove('flash'),2600)},80)}
 </script>
 </body>
 </html>
