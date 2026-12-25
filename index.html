@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix17-designs">
+<meta name="novara-version" content="20261225fix18-ecc-zip">
 <link rel="icon" id="faviconLink" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" id="touchIconLink" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -689,7 +689,7 @@ body:not(.bw) .micbtn{background:radial-gradient(circle at 35% 35%,#fff,var(--da
       </div>
     </div>
   </div>
-  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix17-designs · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix17-designs যোগ করে খুলুন।</small></footer>
+  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix18-ecc-zip · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix18-ecc-zip যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -784,6 +784,7 @@ body:not(.bw) .micbtn{background:radial-gradient(circle at 35% 35%,#fff,var(--da
 <section class="view" id="view-settings">
   <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div><button class="connectbig" onclick="connectOpenRouter()">🔑 Connect OpenRouter API Key<small>১) Key নিন ২) নিচে Paste করুন ৩) Save → Test</small></button>
   <button class="connectbig" onclick="go('pilot')">✋ Pilot Mode — ফোন সহায়তা সেটআপ<small>APK-তে Accessibility অনুমতি দিলেই চালু হবে · এখন ওয়েবসাইট ফোন নিয়ন্ত্রণ করে না</small></button>
+  <button class="connectbig" onclick="go('ecc')">🧩 ECC — Claude Code Plugin সেটআপ<small>ডেভেলপারের জন্য · শুধু অফিসিয়াল GitHub থেকে ইনস্টল করুন</small></button>
   <div class="card panel"><h3>🎨 Interface ও Nova Character</h3><p class="psub">কালার বা সাদা-কালো interface বেছে নিন, আর পছন্দের Nova character সিলেক্ট করুন। পছন্দ এই ফোনেই সেভ থাকবে।</p>
     <p class="psub" style="margin:0"><b>হোম ডিজাইন বেছে নিন</b> — ৩টা ডিজাইনই আছে, যেটা পছন্দ সেটাই চলবে। ডিফল্ট ডিজাইন ৩ বেগুনি বেন্টো।</p>
     <div class="themepick" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:14px">
@@ -901,10 +902,25 @@ body:not(.bw) .micbtn{background:radial-gradient(circle at 35% 35%,#fff,var(--da
   <div class="card panel"><h3>বর্তমান অবস্থা</h3><p class="psub"><span class="badge soon">APK SETUP READY</span> &nbsp; ওয়েবসাইট: ফোন নিয়ন্ত্রণ বন্ধ · APK: Accessibility permission দিলে চালু হবে</p>
   <div class="rowbtns"><button class="btn ghost sm" onclick="go('settings')">Settings-এ ফিরুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button></div></div>
 </section>
+<section class="view" id="view-ecc">
+  <div class="vhead"><h2>ECC <span>Plugin</span></h2><p>Claude Code-কে শক্তিশালী করার ওপেন-সোর্স প্লাগিন — স্কিল, এজেন্ট, কমান্ড, হুক ও সিকিউরিটি স্ক্যান। এটি ডেভেলপারের কম্পিউটারে Claude Code-এ ইনস্টল হয়, এই ওয়েবসাইট/APK-র ভিতরে সরাসরি চলে না।</p></div>
+  <div class="notice"><b>⚠️ সতর্কতা — শুধু অফিসিয়াল সোর্স:</b> ECC শুধু অফিসিয়াল GitHub <b>github.com/affaan-m/ECC</b> থেকে নিন। অন্য কারো re-upload বা unofficial mirror-এ malware থাকতে পারে — প্রকল্প নিজেই এই সতর্কতা দিয়েছে।</div>
+  <div class="card panel"><h3>🧩 ECC কী করে?</h3>
+  <p class="psub">কোডিং এজেন্টের জন্য তৈরি স্কিল, সাব-এজেন্ট, slash command, hook, memory ও AgentShield সিকিউরিটি স্ক্যান একসঙ্গে পাওয়া যায়। ফলে Claude Code দিয়ে কোড লেখা, রিভিউ, টেস্ট ও নিরাপত্তা যাচাই আরও গোছানোভাবে করা যায় ইনশাআল্লাহ।</p></div>
+  <div class="card panel"><h3>⬇️ ইনস্টল (Claude Code-এর ভিতরে)</h3>
+  <p class="psub">কম্পিউটারে Claude Code খুলে এই দুই কমান্ড একে একে চালান:</p>
+  <ol class="keysteps"><li><code>/plugin marketplace add https://github.com/affaan-m/ECC</code></li>
+  <li><code>/plugin install ecc@ecc</code></li>
+  <li>ইনস্টল শেষে <code>/ecc:configure-ecc</code> দিয়ে সেটআপ ঠিক করুন</li></ol>
+  <p class="psub"><b>নিয়ম:</b> একটাই পদ্ধতি ব্যবহার করুন — plugin ইনস্টলের পর আবার full manual install চালাবেন না।</p>
+  <div class="rowbtns"><button class="btn sm" onclick="window.open('https://github.com/affaan-m/ECC','_blank')">অফিসিয়াল GitHub খুলুন</button>
+  <button class="btn ghost sm" onclick="go('settings')">Settings-এ ফিরুন</button></div></div>
+  <div class="card panel"><h3>বর্তমান অবস্থা</h3><p class="psub"><span class="badge soon">DEVELOPER SETUP</span> &nbsp; ওয়েবসাইটে শুধু তথ্য ও সেটআপ গাইড · আসল ইনস্টল ডেভেলপারের Claude Code-এ</p></div>
+</section>
 <section class="view" id="view-updates">
   <div class="vhead"><h2>Updates &amp; <span>Modules</span></h2><p>NextGen AI-এর নতুন সুবিধা আর আসন্ন মডিউল। যা চালু আছে তা সত্যি, যা আসেনি তা Coming Soon লেখা।</p></div>
   <div class="card panel"><h3>এখন চালু ✓</h3><p class="psub">Avatar Command HUD · OpenRouter real-time streaming chat (নিজের key) · Voice input ও spoken reply (browser support থাকলে) · Projects, files, editor, history, memories · Weather card · Ghost assistant (ওয়েবসাইটের ভিতরে)</p>
-    <div class="rowbtns"><button class="btn sm" onclick="go('workspace')">Projects খুলুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button><button class="btn ghost sm" onclick="go('admin')">Admin dashboard</button><button class="btn ghost sm" onclick="go('pilot')">✋ Pilot Mode</button></div></div>
+    <div class="rowbtns"><button class="btn sm" onclick="go('workspace')">Projects খুলুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button><button class="btn ghost sm" onclick="go('admin')">Admin dashboard</button><button class="btn ghost sm" onclick="go('pilot')">✋ Pilot Mode</button><button class="btn ghost sm" onclick="go('ecc')">🧩 ECC Plugin</button></div></div>
   <div class="notice blue">সতর্কতা: এই ওয়েবসাইট আপনার ফোন বা TikTok নিয়ন্ত্রণ করতে পারে না। Ghost assistant শুধু এই ওয়েবসাইটের ভিতরেই সাহায্য করে।</div>
   <div class="card panel"><h3>Coming Soon</h3><p class="psub">নিচের মডিউলগুলো এখনো চালু নয়।</p><div class="soonlist" id="soonList2"></div></div>
 </section>
@@ -948,7 +964,7 @@ body:not(.bw) .micbtn{background:radial-gradient(circle at 35% 35%,#fff,var(--da
   </div>
 </div>
 <div id="toast"></div>
-<script src="assets.js?v=20261225fix17-designs"></script>
+<script src="assets.js?v=20261225fix18-ecc-zip"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);

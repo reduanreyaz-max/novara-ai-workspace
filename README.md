@@ -92,3 +92,29 @@ The website includes a **Pilot Mode** setup page (Settings → Pilot Mode) but
 5. No silent/background automation, no bypassing app security, CAPTCHA or
    Play policy. Accessibility use must be disclosed in Play listing/Data
    safety if published. Test on a real device before claiming it works.
+
+## ECC — Claude Code plugin (developer setup)
+The site includes an **ECC Plugin** info/setup page (Settings → ECC).
+ECC is an open-source plugin that strengthens Claude Code with skills,
+agents, commands, hooks, memory and AgentShield security scanning. It
+installs in the developer's Claude Code on a computer — it does **not**
+run inside this website/APK.
+
+**Official source only:** https://github.com/affaan-m/ECC
+Third-party re-uploads / unofficial mirrors may contain malware (the
+project's own warning). Install inside Claude Code:
+```
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+```
+Use one install method only; do not also run a full manual install.
+
+## APK developer handoff (ZIP)
+A full project ZIP is provided to the owner for the APK developer. It
+contains `index.html`, `assets.js`, `manifest.webmanifest`, `assets/`
+(logo white/black/color, adaptive + maskable icons, Nova characters),
+`docs/` and this README. Wrap with WebView/TWA/Capacitor; use the
+adaptive icon foreground/background in `assets/icons/` as the launcher
+icon (safe padding included). Pilot Mode needs the AccessibilityService
+described above. OpenRouter keys are user-entered in-app and stored only
+on-device — never hard-code a key into the APK.
