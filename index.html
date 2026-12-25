@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVARA AI — Modular AI Workspace</title>
+<meta name="description" content="NOVARA AI Phase 1 — premium mobile-first modular AI workspace.">
+<meta name="theme-color" content="#070214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120733'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%23a78bfa' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05020f;--bg2:#0a0420;--card:rgba(24,12,54,.55);--card2:rgba(36,18,78,.55);
+  --line:rgba(167,139,250,.22);--line2:rgba(167,139,250,.45);
+  --txt:#f4f1ff;--mut:#a99fd0;--mut2:#7d74a8;
+  --vio:#8b5cf6;--vio2:#a78bfa;--vio3:#c4b5fd;--pink:#e879f9;--green:#34d399;--amber:#fbbf24;--red:#fb7185;
+  --grad:linear-gradient(135deg,#7c3aed,#a855f7 55%,#e879f9);
+  --r:20px;--nav:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100dvh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),
+  radial-gradient(700px 500px at -10% 30%,rgba(88,28,180,.28),transparent 60%),
+  radial-gradient(600px 600px at 50% 115%,rgba(168,85,247,.18),transparent 60%),
+  linear-gradient(180deg,#070214,#05020f 40%,#030109)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(rgba(196,181,253,.5) .6px,transparent .7px);background-size:90px 90px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--txt)}
+a{color:var(--vio3)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(139,92,246,.4);border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--nav) + 28px)}
+/* header */
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(5,2,15,.72);border-bottom:1px solid rgba(167,139,250,.14)}
+.hbar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(145deg,#1b0b45,#3b1478);border:1px solid var(--line2);display:grid;place-items:center;box-shadow:0 0 22px rgba(139,92,246,.45)}
+.logo-mark svg{width:24px;height:24px}
+.logo b{font-size:19px;letter-spacing:.14em;font-weight:900;white-space:nowrap}
+.logo b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:8.5px;letter-spacing:.34em;color:var(--mut);font-weight:600}
+.hsp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;position:relative;transition:.2s}
+.iconbtn:hover{border-color:var(--line2);box-shadow:0 0 16px rgba(139,92,246,.35)}
+.iconbtn svg{width:18px;height:18px;stroke:var(--vio3)}
+.dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--vio);background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative}
+.avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--bg)}
+/* hero */
+.eyebrow{margin-top:22px;font-size:11px;letter-spacing:.32em;color:var(--vio3);font-weight:700;display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,var(--vio),transparent)}
+h1.welcome{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+h1.welcome span{background:linear-gradient(90deg,var(--vio3),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-top:6px;font-size:15px}
+.statusrow{display:flex;justify-content:flex-end;margin-top:-6px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(52,211,153,.4);background:rgba(6,40,30,.5);font-size:11px;font-weight:700;letter-spacing:.12em;color:#a7f3d0}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+/* cards */
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(196,181,253,.12)}
+.hero{margin-top:16px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 50% 38%,rgba(139,92,246,.28),transparent 65%);pointer-events:none}
+.hero-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.tag{font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--vio3);display:flex;gap:8px;align-items:center}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--vio2);box-shadow:0 0 10px var(--vio2)}
+.tag.on{border:1px solid var(--line2);padding:5px 12px;border-radius:999px;background:rgba(76,29,149,.35)}
+#core{width:100%;height:250px;display:block;position:relative}
+.hero h2{text-align:center;font-size:clamp(34px,8vw,52px);font-weight:800;letter-spacing:-.01em;margin-top:-26px;position:relative;text-shadow:0 0 34px rgba(167,139,250,.65)}
+.hero p.ask{text-align:center;color:var(--mut);margin-top:4px;position:relative}
+.chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(20,10,48,.6);font-size:13.5px;font-weight:600;transition:.2s}
+.chip:hover{border-color:var(--vio2);box-shadow:0 0 16px rgba(139,92,246,.4);transform:translateY(-1px)}
+.askbar{margin-top:16px;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:6px 6px 6px 20px;background:rgba(10,4,32,.75);position:relative;box-shadow:0 0 0 1px rgba(139,92,246,.12),0 10px 30px rgba(0,0,0,.4)}
+.askbar input{flex:1;background:none;border:0;outline:0;font-size:15px;min-width:0}
+.askbar input::placeholder{color:var(--mut2)}
+.sendbtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 20px rgba(168,85,247,.55);transition:.2s}
+.sendbtn:hover{transform:scale(1.06)}
+.sendbtn svg{width:19px;height:19px;stroke:#fff}
+.herostats{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(167,139,250,.14);font-size:11px;letter-spacing:.14em;color:var(--mut);font-weight:600;position:relative;flex-wrap:wrap}
+.herostats b{color:var(--txt);font-size:13px;margin-left:6px;letter-spacing:0}
+/* bento */
+.bento{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:720px){.bento{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+.bcard{padding:18px;position:relative;overflow:hidden;transition:.25s;text-align:left;width:100%}
+.bcard:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 24px rgba(139,92,246,.18)}
+.bhead{display:flex;align-items:center;gap:13px}
+.bicon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:linear-gradient(145deg,rgba(124,58,237,.5),rgba(76,29,149,.35));border:1px solid var(--line2);display:grid;place-items:center;box-shadow:0 0 18px rgba(139,92,246,.3)}
+.bicon svg{width:22px;height:22px;stroke:var(--vio3)}
+.bhead h3{font-size:17px;font-weight:700}
+.bhead p{color:var(--mut);font-size:12.5px;margin-top:2px}
+.bhead .chev{margin-left:auto;color:var(--mut);font-size:20px}
+.bbody{margin-top:16px}
+.bubble{background:rgba(46,22,102,.55);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:13px 15px;font-size:14px;line-height:1.55;max-width:92%}
+.meta{color:var(--mut2);font-size:12px;margin-top:9px;display:flex;align-items:center;gap:7px}
+.meta i{width:7px;height:7px;border-radius:50%;background:var(--vio2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--grad);font-weight:700;font-size:14px;box-shadow:0 8px 22px rgba(168,85,247,.45);transition:.2s;border:1px solid rgba(196,181,253,.4)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(168,85,247,.6)}
+.btn.ghost{background:rgba(30,16,70,.6);box-shadow:none;border-color:var(--line)}
+.btn.sm{padding:8px 15px;font-size:13px}
+.btn.danger{background:linear-gradient(135deg,#9f1239,#e11d48);box-shadow:0 8px 20px rgba(225,29,72,.35)}
+.rowbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.model{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 14px;border-radius:15px;border:1px solid transparent;transition:.2s}
+.model:hover{background:rgba(46,22,102,.4)}
+.model.sel{border-color:var(--vio2);background:linear-gradient(120deg,rgba(124,58,237,.42),rgba(76,29,149,.25));box-shadow:0 0 20px rgba(139,92,246,.3)}
+.model .mic{width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:rgba(18,8,46,.8);border:1px solid var(--line2);display:grid;place-items:center;font-weight:900;color:var(--vio3)}
+.model b{font-size:15px;display:block}
+.model small{color:var(--mut);font-size:12px}
+.model .right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.badge{font-size:9.5px;font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--vio3);background:rgba(76,29,149,.4);white-space:nowrap}
+.badge.soon{color:var(--amber);border-color:rgba(251,191,36,.45);background:rgba(69,40,4,.4)}
+.badge.demo{color:#7dd3fc;border-color:rgba(125,211,252,.45);background:rgba(8,47,73,.45)}
+.badge.ok{color:#a7f3d0;border-color:rgba(52,211,153,.45);background:rgba(6,40,30,.5)}
+.radio{width:19px;height:19px;border-radius:50%;border:2px solid var(--mut2);display:grid;place-items:center;flex:0 0 19px}
+.model.sel .radio{border-color:var(--vio3)}
+.model.sel .radio::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--vio3);box-shadow:0 0 8px var(--vio2)}
+.viewlink{color:var(--vio3);font-weight:600;font-size:13.5px;display:inline-block;margin-top:12px}
+.proj{display:flex;gap:13px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(167,139,250,.1);width:100%;text-align:left}
+.proj:last-child{border-bottom:0}
+.thumb{width:56px;height:44px;flex:0 0 56px;border-radius:11px;border:1px solid var(--line);background:radial-gradient(circle at 30% 30%,#c4b5fd,#7c3aed 45%,#1e0a4a 90%)}
+.thumb.t2{background:radial-gradient(circle at 70% 25%,#f0abfc,#a855f7 45%,#2a0a5e 90%)}
+.thumb.t3{background:radial-gradient(circle at 40% 70%,#93c5fd,#6d28d9 50%,#17063d 92%)}
+.proj b{font-size:14.5px;display:block}
+.proj small{color:var(--mut);font-size:12px}
+.bar{height:5px;border-radius:99px;background:rgba(167,139,250,.18);margin-top:8px;overflow:hidden;width:min(230px,52vw)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--grad);box-shadow:0 0 10px rgba(168,85,247,.7)}
+.pct{margin-left:auto;color:var(--mut);font-size:12.5px;font-weight:600}
+.file{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid rgba(167,139,250,.1);width:100%;text-align:left}
+.file:last-of-type{border-bottom:0}
+.fic{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;font-size:10px;font-weight:900;letter-spacing:.05em;border:1px solid var(--line)}
+.fic.pdf{background:rgba(127,29,29,.45);color:#fca5a5}.fic.zip{background:rgba(88,28,135,.5);color:var(--vio3)}
+.fic.doc{background:rgba(30,58,138,.45);color:#93c5fd}.fic.code{background:rgba(6,60,44,.5);color:#6ee7b7}
+.fic.txt{background:rgba(60,50,10,.5);color:#fde68a}
+.file b{font-size:14.5px;display:block;word-break:break-all}
+.file small{color:var(--mut);font-size:12px}
+.drop{margin-top:14px;border:1.5px dashed rgba(167,139,250,.4);border-radius:14px;padding:15px;text-align:center;color:var(--mut);font-size:13.5px;width:100%;transition:.2s}
+.drop:hover{border-color:var(--vio2);color:var(--vio3);background:rgba(76,29,149,.2)}
+.hist{display:flex;gap:13px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(167,139,250,.1);width:100%;text-align:left}
+.hist:last-child{border-bottom:0}
+.hist .hic{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);background:rgba(30,16,70,.55);display:grid;place-items:center}
+.hist .hic svg{width:18px;height:18px;stroke:var(--vio3)}
+.hist b{font-size:14.5px;display:block}
+.hist small{color:var(--mut);font-size:12px}
+.hist time{margin-left:auto;color:var(--mut2);font-size:12px;white-space:nowrap}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat small{color:var(--mut);font-size:12px;display:block}
+.stat b{font-size:26px;font-weight:800}
+.stat .up{color:var(--green);font-size:12px;font-weight:700}
+.spark{width:100%;height:44px;margin-top:8px}
+.mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(167,139,250,.12)}
+.mini3 small{color:var(--mut);font-size:11.5px;display:block}
+.mini3 b{font-size:19px}
+.setrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.setitem{flex:1;min-width:64px;text-align:center;padding:12px 4px;border-radius:14px;border:1px solid transparent;transition:.2s}
+.setitem:hover{border-color:var(--line);background:rgba(46,22,102,.35)}
+.setitem .sic{width:46px;height:46px;margin:0 auto 7px;border-radius:50%;border:1px solid var(--line);background:rgba(30,16,70,.55);display:grid;place-items:center}
+.setitem svg{width:20px;height:20px;stroke:var(--vio3)}
+.setitem span{font-size:12px;color:var(--mut);font-weight:600}
+.switch{width:52px;height:29px;flex:0 0 52px;border-radius:999px;background:rgba(167,139,250,.25);position:relative;transition:.25s;border:1px solid var(--line)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.25s}
+.switch.on{background:var(--grad);box-shadow:0 0 16px rgba(168,85,247,.55)}
+.switch.on::after{left:26px}
+.autosave{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:rgba(20,10,48,.55)}
+.autosave b{font-size:14px;display:block}.autosave small{color:var(--mut);font-size:12px}
+/* views */
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.vhead{margin:24px 0 16px}
+.vhead h2{font-size:clamp(24px,5vw,34px);font-weight:800}
+.vhead h2 span{background:linear-gradient(90deg,var(--vio3),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vhead p{color:var(--mut);margin-top:5px;font-size:14.5px;line-height:1.6}
+.notice{border:1px solid rgba(251,191,36,.4);background:rgba(69,40,4,.32);border-radius:15px;padding:14px 16px;font-size:13.5px;line-height:1.65;color:#fde68a;margin-bottom:14px}
+.notice.blue{border-color:rgba(125,211,252,.4);background:rgba(8,47,73,.35);color:#bae6fd}
+.panel{padding:18px;margin-bottom:14px}
+.panel h3{font-size:16.5px;font-weight:700;margin-bottom:4px}
+.panel .psub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--mut);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:rgba(10,4,32,.7);border:1px solid var(--line);border-radius:13px;padding:13px 15px;outline:0;font-size:15px;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--vio2);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.field select option{background:#150838}
+/* chat */
+.chatbox{display:flex;flex-direction:column;gap:14px;min-height:300px;max-height:56dvh;overflow-y:auto;padding:6px 2px 10px}
+.msg{display:flex;gap:10px;max-width:92%}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .mav{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;border:1px solid var(--line2)}
+.msg.ai .mav{background:linear-gradient(145deg,#2a0f63,#4c1d95);color:var(--vio3)}
+.msg.me .mav{background:var(--grad);color:#fff}
+.msg .mbody{padding:12px 15px;border-radius:17px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.ai .mbody{background:rgba(36,18,78,.6);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me .mbody{background:linear-gradient(135deg,rgba(124,58,237,.75),rgba(168,85,247,.6));border:1px solid rgba(196,181,253,.4);border-bottom-right-radius:5px}
+.msg small{display:block;color:var(--mut2);font-size:11px;margin-top:6px}
+.typing{display:inline-flex;gap:5px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--vio3);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.25;transform:translateY(-3px)}}
+/* workspace */
+.wsgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.wsgrid{grid-template-columns:320px 1fr}}
+.explorer .file.sel{background:rgba(76,29,149,.35);border-radius:12px;padding-left:8px;padding-right:8px}
+.editor-wrap{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:rgba(6,2,22,.85)}
+.editor-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(30,16,70,.5);flex-wrap:wrap}
+.editor-bar b{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
+.editor-body{display:flex;min-height:320px}
+#linenos{padding:14px 10px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.65;color:var(--mut2);border-right:1px solid rgba(167,139,250,.14);user-select:none;overflow:hidden;min-width:44px}
+#code{flex:1;background:transparent;border:0;outline:0;resize:vertical;padding:14px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65;min-height:320px;white-space:pre;overflow:auto}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(167,139,250,.1);font-size:14px}
+.kv:last-child{border-bottom:0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.soonlist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.soonlist{grid-template-columns:1fr 1fr}}
+.soon{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(20,10,48,.5)}
+.soon b{font-size:14.5px;display:block}.soon p{color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:3px}
+.soon .badge{margin-left:auto}
+.empty{text-align:center;color:var(--mut);padding:26px 14px;font-size:14px;line-height:1.6}
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(7,2,22,.88);backdrop-filter:blur(18px);border-top:1px solid rgba(167,139,250,.2);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.navin{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.navbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:15px;color:var(--mut);font-size:11px;font-weight:600;transition:.2s}
+.navbtn svg{width:21px;height:21px;stroke:currentColor}
+.navbtn.active{color:#fff;background:linear-gradient(150deg,rgba(124,58,237,.55),rgba(76,29,149,.35));box-shadow:inset 0 0 0 1px var(--line2),0 0 18px rgba(139,92,246,.35)}
+.corebtn{width:58px;height:58px;margin:-24px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e9d5ff,#a855f7 45%,#4c1d95 90%);border:2px solid rgba(196,181,253,.7);box-shadow:0 0 30px rgba(168,85,247,.75),0 10px 24px rgba(0,0,0,.5);display:grid;place-items:center;transition:.2s}
+.corebtn:hover{transform:scale(1.07)}
+.corebtn svg{width:24px;height:24px;stroke:#fff}
+.corewrap{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--vio3);font-size:11px;font-weight:700}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:end center;background:rgba(2,0,10,.72);backdrop-filter:blur(6px);padding:14px}
+.modal.open{display:grid}
+@media(min-width:640px){.modal{place-items:center}}
+.sheet{width:min(460px,100%);padding:24px;max-height:92dvh;overflow-y:auto;animation:fade .3s}
+.sheet h3{font-size:21px;font-weight:800}
+.sheet .psub{color:var(--mut);font-size:13.5px;line-height:1.6;margin:7px 0 16px}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translate(-50%,20px);z-index:90;background:linear-gradient(135deg,#2a0f63,#4c1d95);border:1px solid var(--line2);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 24px rgba(139,92,246,.4);opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:26px;text-align:center;color:var(--mut2);font-size:12.5px;line-height:1.8}
+.searchbar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:11px 18px;background:rgba(10,4,32,.7);margin-bottom:14px}
+.searchbar svg{width:17px;height:17px;stroke:var(--mut);flex:0 0 17px}
+.searchbar input{flex:1;background:none;border:0;outline:0;font-size:15px;min-width:0}
+@media(max-width:520px){#core{height:215px}.herostats{font-size:10px}.logo b{font-size:16px}.model{gap:9px;padding:11px 10px}.model .mic{width:34px;height:34px;flex-basis:34px}.model b{font-size:13.5px;white-space:nowrap}.model small{font-size:11px}.model .badge{font-size:8px;padding:3px 6px}.model .right{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M18 46V18l28 28V18" stroke="#c4b5fd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><b>NOVARA <span>AI</span></b><small>MODULAR AI WORKSPACE</small></div>
+  </div>
+  <div class="hsp"></div>
+  <button class="iconbtn" onclick="go('history')" aria-label="Search history"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="iconbtn" onclick="toast('Phase 1: notifications coming soon')" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+  <button class="avatar" id="avatarBtn" onclick="openAuth()" aria-label="Account">R</button>
+</div></header>
+
+<main class="wrap">
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home">
+  <div class="eyebrow" id="greetEyebrow">GOOD EVENING</div>
+  <h1 class="welcome">Welcome back, <span id="welcomeName">Reduan</span></h1>
+  <p class="sub">Your modular workspace is ready.</p>
+  <div class="statusrow"><span class="pill"><i></i>PHASE 1 · LOCAL WORKSPACE</span></div>
+
+  <div class="card hero">
+    <div class="hero-top"><span class="tag"><i></i>NOVA CORE</span><span class="tag on">● ACTIVE</span></div>
+    <canvas id="core" width="1000" height="500"></canvas>
+    <h2>Nova</h2>
+    <p class="ask">How can I help you today?</p>
+    <div class="chips">
+      <button class="chip" onclick="quickAsk('Summarize this for me: ')">✦ Summarize</button>
+      <button class="chip" onclick="quickAsk('Write a draft about: ')">✎ Write</button>
+      <button class="chip" onclick="quickAsk('Help me with code: ')">&lt;/&gt; Code</button>
+      <button class="chip" onclick="quickAsk('Analyze this: ')">▥ Analyze</button>
+      <button class="chip" onclick="quickAsk('Give me ideas for: ')">💡 Ideate</button>
+    </div>
+    <form class="askbar" onsubmit="return heroAsk(event)">
+      <input id="heroInput" placeholder="Ask Nova anything..." autocomplete="off">
+      <button class="sendbtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    </form>
+    <div class="herostats">
+      <span>⌁ WORKSPACE<b id="hsProjects">—</b></span>
+      <span>FILES<b id="hsFiles">—</b></span>
+      <span>CHATS<b id="hsChats">—</b></span>
+      <span>MODEL<b id="hsModel">—</b></span>
+    </div>
+  </div>
+
+  <div class="bento">
+    <div class="card bcard">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg></div>
+        <div><h3>AI Chat</h3><p>Continue your flow</p></div><span class="chev">›</span></div>
+      <div class="bbody">
+        <div class="bubble" id="lastChatBubble">আসসালামু আলাইকুম! আমি Nova. Phase 1-এ চ্যাট হিস্ট্রি এই ডিভাইসেই সেভ থাকে; AI ব্যাকএন্ড সংযোগ পরের ধাপে আসবে ইনশাআল্লাহ।</div>
+        <div class="meta"><i></i><span id="lastChatMeta">Nova · ready</span></div>
+        <div class="rowbtns"><button class="btn" onclick="go('chat')">Open Chat →</button>
+        <button class="btn ghost" onclick="newChat()">＋ New</button></div>
+      </div>
+    </div>
+
+    <div class="card bcard">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <div><h3>Model Selector</h3><p>Choose your engine</p></div><span class="chev">›</span></div>
+      <div class="bbody" id="modelList"></div>
+      <button class="viewlink" onclick="go('settings')">View all models ›</button>
+    </div>
+
+    <div class="card bcard">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div>
+        <div><h3>Project Workspace</h3><p id="projCount">—</p></div><span class="chev">›</span></div>
+      <div class="bbody" id="projList"></div>
+      <div class="rowbtns"><button class="btn sm" onclick="go('workspace')">Open Workspace</button>
+      <button class="btn ghost sm" onclick="createProject()">＋ New Project</button></div>
+    </div>
+
+    <div class="card bcard">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div>
+        <div><h3>File Explorer</h3><p id="fileCount">—</p></div><span class="chev">›</span></div>
+      <div class="bbody" id="fileList"></div>
+      <button class="drop" onclick="go('workspace')">⬆ Open editor — create &amp; edit files on this device</button>
+    </div>
+
+    <div class="card bcard">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><h3>Conversation History</h3><p>Recent chats</p></div><span class="chev">›</span></div>
+      <div class="bbody" id="histList"></div>
+    </div>
+
+    <div class="card bcard">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></div>
+        <div><h3>Admin Dashboard</h3><p>Workspace overview · real local data</p></div><span class="chev">›</span></div>
+      <div class="bbody">
+        <div class="statgrid">
+          <div class="stat"><small>Local storage used</small><b id="adStorage">—</b>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></linearGradient></defs><path d="M0 36 L25 30 L50 34 L75 22 L100 27 L125 15 L150 20 L175 9 L200 13 L200 44 L0 44Z" fill="url(#sg)"/><path d="M0 36 L25 30 L50 34 L75 22 L100 27 L125 15 L150 20 L175 9 L200 13" fill="none" stroke="#c4b5fd" stroke-width="2.5"/></svg></div>
+          <div class="stat"><small>Saved chats</small><b id="adChats">—</b> <span class="up" id="adMsgs"></span></div>
+        </div>
+        <div class="mini3">
+          <div><small>Projects</small><b id="adProjects">—</b></div>
+          <div><small>Files</small><b id="adFiles">—</b></div>
+          <div><small>Memory notes</small><b id="adMemory">—</b></div>
+        </div>
+        <button class="viewlink" onclick="go('admin')">View insights ›</button>
+      </div>
+    </div>
+
+    <div class="card bcard span2">
+      <div class="bhead"><div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></div>
+        <div><h3>Settings</h3><p>Preferences &amp; security</p></div><span class="chev">›</span></div>
+      <div class="bbody">
+        <div class="setrow">
+          <button class="setitem" onclick="go('settings')"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span>Profile</span></button>
+          <button class="setitem" onclick="go('settings')"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span>Notifications</span></button>
+          <button class="setitem" onclick="go('settings')"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></span><span>Privacy</span></button>
+          <button class="setitem" onclick="go('settings')"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span>Preferences</span></button>
+        </div>
+        <div class="autosave" style="margin-top:14px">
+          <button class="switch on" id="autosaveSwitch" onclick="toggleAutosave()" aria-label="Toggle auto-save"></button>
+          <div><b>Nova Auto-Save</b><small>Saved on this device (browser storage)</small></div>
+          <span class="badge ok" style="margin-left:auto">LOCAL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>NOVARA AI · Phase 1 Foundation<br>Chat, projects, files, history &amp; settings work on this device. AI backend, accounts sync and automation modules are clearly marked “Coming Soon”.</footer>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section class="view" id="view-chat">
+  <div class="vhead"><h2>AI <span>Chat</span></h2><p id="chatSub">Nova is ready.</p></div>
+  <div class="notice">সতর্কতা (সত্যি তথ্য): Phase 1-এ AI ব্যাকএন্ড এখনো সংযুক্ত নয়, তাই Nova এখন আসল AI উত্তর দিতে পারে না। আপনার মেসেজ ও হিস্ট্রি এই ডিভাইসেই সেভ থাকে। ব্যাকএন্ড (Gemini / OpenRouter, সার্ভার-সাইড কীসহ) পরের ধাপে যুক্ত হবে ইনশাআল্লাহ।</div>
+  <div class="card panel">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <b id="chatTitle" style="font-size:15px">New conversation</b>
+      <span class="badge" id="chatModelBadge">—</span>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" onclick="newChat()">＋ New chat</button>
+      <button class="btn ghost sm" onclick="go('history')">History</button>
+    </div>
+    <div class="chatbox" id="chatBox"></div>
+    <form class="askbar" onsubmit="return sendChat(event)">
+      <input id="chatInput" placeholder="Ask Nova anything..." autocomplete="off">
+      <button class="sendbtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ WORKSPACE ============ -->
+<section class="view" id="view-workspace">
+  <div class="vhead"><h2>Project <span>Workspace</span></h2><p>Projects, files and the code editor run fully on this device (browser storage). Nothing is uploaded anywhere.</p></div>
+  <div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="wsSearch" placeholder="Search projects and files..." oninput="renderWorkspace()"></div>
+  <div class="wsgrid">
+    <div>
+      <div class="card panel">
+        <h3>Projects</h3><p class="psub">Tap a project to open its files.</p>
+        <div id="wsProjects"></div>
+        <div class="rowbtns"><button class="btn sm" onclick="createProject()">＋ New Project</button></div>
+      </div>
+      <div class="card panel explorer">
+        <h3>File Explorer</h3><p class="psub" id="explorerSub">—</p>
+        <div id="wsFiles"></div>
+        <div class="rowbtns">
+          <button class="btn sm" onclick="createFile()">＋ New File</button>
+          <label class="btn ghost sm" style="cursor:pointer">⬆ Import file<input type="file" id="importFile" hidden onchange="importFile(event)"></label>
+        </div>
+      </div>
+    </div>
+    <div class="card panel">
+      <h3>Code Editor</h3><p class="psub">Edit and save locally. Download exports the real file to your device.</p>
+      <div class="editor-wrap">
+        <div class="editor-bar"><b id="editorName">No file selected</b><span class="badge demo" id="editorState">LOCAL</span>
+          <span style="flex:1"></span>
+          <button class="btn sm" onclick="saveFile()">Save</button>
+          <button class="btn ghost sm" onclick="downloadFile()">⬇ Download</button>
+          <button class="btn danger sm" onclick="deleteFile()">Delete</button>
+        </div>
+        <div class="editor-body"><div id="linenos">1</div>
+          <textarea id="code" spellcheck="false" placeholder="// Select or create a file to start editing..." oninput="codeChanged()" onscroll="syncLines()"></textarea>
+        </div>
+      </div>
+      <div class="rowbtns">
+        <button class="btn ghost sm" onclick="renameProject()">Rename project</button>
+        <button class="btn danger sm" onclick="deleteProject()">Delete project</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section class="view" id="view-history">
+  <div class="vhead"><h2>History &amp; <span>Memory</span></h2><p>Your conversations and memory notes, stored only on this device in Phase 1.</p></div>
+  <div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="histSearch" placeholder="Search conversations..." oninput="renderHistory()"></div>
+  <div class="card panel"><h3>Conversations</h3><p class="psub">Tap to reopen. Delete removes it from this device.</p><div id="histFull"></div></div>
+  <div class="card panel">
+    <h3>Memory Notes</h3><p class="psub">Notes Nova should remember. In Phase 1 they stay on this device; account memory sync is Coming Soon.</p>
+    <div id="memoryList"></div>
+    <form onsubmit="return addMemory(event)" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <input id="memoryInput" placeholder="Add a memory note..." style="flex:1;min-width:200px;background:rgba(10,4,32,.7);border:1px solid var(--line);border-radius:999px;padding:12px 18px;outline:0">
+      <button class="btn" type="submit">＋ Add</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="view" id="view-admin">
+  <div class="vhead"><h2>Admin <span>Dashboard</span></h2><p>Real numbers from this device’s workspace. Server-side admin (users, usage, billing) arrives with the backend.</p></div>
+  <div class="card panel"><h3>Workspace Overview</h3><p class="psub">Live local data — nothing here is invented.</p><div id="adminStats"></div></div>
+  <div class="card panel"><h3>Account</h3><p class="psub">Phase 1 account is a local demo profile on this device only.</p><div id="adminAccount"></div>
+    <div class="rowbtns"><button class="btn sm" onclick="openAuth()">Manage account</button></div></div>
+  <div class="card panel"><h3>Module Roadmap</h3><p class="psub">Clean extension points are designed in. These are not active yet — no fake buttons.</p>
+    <div class="soonlist" id="soonList"></div></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="view" id="view-settings">
+  <div class="vhead"><h2>Settings &amp; <span>Preferences</span></h2><p>Saved instantly on this device.</p></div>
+  <div class="card panel"><h3>Profile</h3><p class="psub">Shown in the welcome greeting and chat.</p>
+    <div class="field"><label>DISPLAY NAME</label><input id="setName" placeholder="Your name"></div>
+    <div class="field"><label>EMAIL (LOCAL DEMO ONLY)</label><input id="setEmail" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label>PREFERRED LANGUAGE</label>
+      <select id="setLang"><option value="bn">বাংলা (Bengali)</option><option value="en">English</option><option value="mix">বাংলা + English</option></select></div>
+    <button class="btn" onclick="saveProfile()">Save profile</button>
+  </div>
+  <div class="card panel"><h3>AI Model</h3><p class="psub">Your preferred engine. Models activate when the secure backend is connected — API keys will live server-side, never in this page.</p>
+    <div id="modelListFull"></div></div>
+  <div class="card panel"><h3>Preferences</h3><p class="psub">Workspace behaviour on this device.</p>
+    <div class="autosave" style="margin-bottom:11px"><button class="switch on" id="autosaveSwitch2" onclick="toggleAutosave()"></button>
+      <div><b>Auto-Save</b><small>Save editor changes automatically</small></div></div>
+    <div class="autosave"><button class="switch" id="notifSwitch" onclick="toggleNotif()"></button>
+      <div><b>Notifications</b><small>Preference only in Phase 1 — push arrives with backend</small></div><span class="badge soon" style="margin-left:auto">COMING SOON</span></div>
+  </div>
+  <div class="card panel"><h3>Your Data</h3><p class="psub">Export a real backup file, import it back, or erase everything from this device.</p>
+    <div class="rowbtns" style="margin-top:0">
+      <button class="btn sm" onclick="exportData()">⬇ Export backup (JSON)</button>
+      <label class="btn ghost sm" style="cursor:pointer">⬆ Import backup<input type="file" id="importData" accept=".json,application/json" hidden onchange="importData(event)"></label>
+      <button class="btn danger sm" onclick="resetData()">Erase all local data</button>
+    </div></div>
+</section>
+</main>
+
+<nav class="bottom"><div class="navin">
+  <button class="navbtn active" data-nav="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button class="navbtn" data-nav="workspace" onclick="go('workspace')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Workspace</button>
+  <div class="corewrap"><button class="corebtn" onclick="go('chat')" aria-label="Open AI chat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></button>Nova</div>
+  <button class="navbtn" data-nav="workspace" onclick="go('workspace')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>Files</button>
+  <button class="navbtn" data-nav="settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</button>
+</div></nav>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="card sheet">
+    <span class="badge demo">LOCAL DEMO ACCOUNT</span>
+    <h3 style="margin-top:12px" id="authTitle">Welcome to NOVARA AI</h3>
+    <p class="psub">Phase 1 sign-in is a <b>local demo profile</b> saved only in this browser — no password is sent anywhere, and no real account is created. Secure accounts with server sync arrive with the backend.</p>
+    <div id="authForm">
+      <div class="field"><label>NAME</label><input id="authName" placeholder="Your name"></div>
+      <div class="field"><label>EMAIL</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="signIn()">Continue locally →</button>
+    </div>
+    <div id="authSigned" style="display:none">
+      <div class="kv"><span>Signed in as</span><b id="authWho">—</b></div>
+      <div class="kv"><span>Account type</span><b>Local demo (this device)</b></div>
+      <div class="kv"><span>Role</span><b>Owner / Admin</b></div>
+      <div class="rowbtns"><button class="btn danger sm" onclick="signOut()">Sign out</button>
+      <button class="btn ghost sm" onclick="closeAuth();go('admin')">Admin dashboard</button></div>
+    </div>
+    <button class="viewlink" onclick="closeAuth()">Close</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const MODELS=[
+ {id:"gemini-flash",name:"Gemini Flash",desc:"Google Gemini · fast & capable",icon:"G"},
+ {id:"gemini-pro",name:"Gemini Pro",desc:"Google Gemini · most capable",icon:"✦"},
+ {id:"openrouter-auto",name:"OpenRouter Auto",desc:"OpenRouter · best available route",icon:"◎"},
+ {id:"openrouter-free",name:"OpenRouter Free",desc:"OpenRouter · free-tier models",icon:"◇"},
+];
+const SOON=[
+ ["AI Model Router","Gemini + OpenRouter through a secure backend. Keys stay server-side."],
+ ["Coding Agent","Repository-aware coding help on top of your workspace."],
+ ["GitHub Integration","Connect repos, branches, commits and pull requests with approval."],
+ ["Background Jobs","Long tasks that keep running and report back."],
+ ["Browser Testing","Open, inspect and screenshot web apps to verify UI."],
+ ["Multi-Agent Orchestration","Planner, coder, debugger and QA agents working together."],
+ ["Account Sync","Real sign-in with your workspace on every device."],
+ ["Knowledge Base","Upload documents and search them with your chats."],
+];
+function seed(){return{
+ user:{name:"Reduan",email:"",signedIn:false},
+ model:"gemini-flash",autosave:true,notif:false,lang:"bn",
+ projects:[
+  {id:"p1",name:"NOVARA Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
+  {id:"p2",name:"Madrasa Website",desc:"Hamius Sunnah International Madrasa",progress:45,updated:Date.now()-86400000,thumb:"t2"},
+ ],
+ files:[
+  {id:"f1",projectId:"p1",name:"index.html",content:"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\">\n<title>NOVARA AI</title></head>\n<body>\n  <h1>আসসালামু আলাইকুম, NOVARA AI</h1>\n  <p>Modular AI Workspace — Phase 1</p>\n</body>\n</html>\n",updated:Date.now()-720000},
+  {id:"f2",projectId:"p1",name:"README.md",content:"# NOVARA AI\n\nModular AI Workspace.\n\n- Phase 1: chat UI, projects, files, history, settings (local)\n- Next: secure backend + Gemini / OpenRouter router\n",updated:Date.now()-3600000},
+  {id:"f3",projectId:"p1",name:"notes.txt",content:"NOVARA AI পরিকল্পনা\n১. Phase 1 ওয়েবসাইট লাইভ করা\n২. ব্যাকএন্ড + মডেল রাউটার\n৩. GitHub integration\n",updated:Date.now()-7200000},
+  {id:"f4",projectId:"p2",name:"divisions.md",content:"# বিভাগসমূহ\n\n- নূরানী বিভাগ\n- নাজেরা বিভাগ\n- হিফজ বিভাগ\n- কিতাব বিভাগ\n",updated:Date.now()-86400000},
+ ],
+ chats:[{id:"c1",title:"Welcome to Nova",model:"gemini-flash",updated:Date.now()-120000,messages:[
+   {role:"ai",text:"আসসালামু আলাইকুম! আমি Nova — NOVARA AI-এর সহকারী। Phase 1-এ এই ওয়ার্কস্পেসের চ্যাট, প্রজেক্ট, ফাইল, হিস্ট্রি আর সেটিংস এই ডিভাইসেই সত্যিকারের কাজ করে। AI ব্যাকএন্ড সংযুক্ত হলে আমি আসল উত্তর দিতে পারবো ইনশাআল্লাহ।",time:Date.now()-120000}]}],
+ memory:[{id:"m1",text:"ব্যবহারকারী বাংলায় কথা বলতে পছন্দ করেন।",time:Date.now()-86400000}],
+ activeProject:"p1",activeFile:"f1",activeChat:"c1"
+}}
+let S;
+try{S=JSON.parse(localStorage.getItem("novara_v1"))||seed()}catch(e){S=seed()}
+function save(){try{localStorage.setItem("novara_v1",JSON.stringify(S))}catch(e){toast("Storage full — export a backup")}}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function ago(t){const s=(Date.now()-t)/1000;if(s<90)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB"}
+function modelName(id){const m=MODELS.find(m=>m.id===id);return m?m.name:id}
+function fileKind(name){const e=name.split(".").pop().toLowerCase();
+ if(e==="pdf")return["pdf","PDF"];if(["zip","rar"].includes(e))return["zip","ZIP"];
+ if(["doc","docx"].includes(e))return["doc","DOC"];if(["html","css","js","ts","py","kt","java","xml","json"].includes(e))return["code",e.toUpperCase()];
+ if(e==="md")return["doc","MD"];return["txt",e.toUpperCase().slice(0,4)||"TXT"]}
+
+/* navigation */
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+ $("view-"+v).classList.add("active");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.nav===v));
+ window.scrollTo({top:0,behavior:"smooth"});renderAll()}
+
+/* renderers */
+function renderModels(el,full){el.innerHTML=MODELS.slice(0,full?99:3).map(m=>`
+ <button class="model ${S.model===m.id?"sel":""}" onclick="pickModel('${m.id}')">
+  <span class="mic">${m.icon}</span><span><b>${m.name}</b><small>${m.desc}</small></span>
+  <span class="right">${S.model===m.id?'<span class="badge">PREFERRED</span>':""}<span class="badge soon">BACKEND SOON</span><span class="radio"></span></span>
+ </button>`).join("")}
+function pickModel(id){S.model=id;save();renderAll();toast(modelName(id)+" selected — activates with backend")}
+function renderHome(){
+ const h=new Date().getHours();
+ $("greetEyebrow").textContent=h<12?"GOOD MORNING":h<17?"GOOD AFTERNOON":"GOOD EVENING";
+ $("welcomeName").textContent=S.user.name||"Friend";
+ $("avatarBtn").textContent=(S.user.name||"N").trim().charAt(0).toUpperCase();
+ $("hsProjects").textContent=S.projects.length;$("hsFiles").textContent=S.files.length;
+ $("hsChats").textContent=S.chats.length;$("hsModel").textContent=modelName(S.model);
+ renderModels($("modelList"),false);
+ $("projCount").textContent=S.projects.length+" active project"+(S.projects.length===1?"":"s");
+ $("projList").innerHTML=S.projects.length?S.projects.slice(0,3).map(p=>`
+  <button class="proj" onclick="openProject('${p.id}')"><span class="thumb ${p.thumb||""}"></span>
+   <span><b>${esc(p.name)}</b><small>${esc(p.desc||"")} · Updated ${ago(p.updated)}</small>
+   <span class="bar"><i style="width:${p.progress||0}%"></i></span></span><span class="pct">${p.progress||0}%</span></button>`).join("")
+  :'<div class="empty">No projects yet. Create your first project.</div>';
+ const totalBytes=S.files.reduce((a,f)=>a+new Blob([f.content]).size,0);
+ $("fileCount").textContent=S.files.length+" files · "+fmtBytes(totalBytes)+" on this device";
+ $("fileList").innerHTML=S.files.length?[...S.files].sort((a,b)=>b.updated-a.updated).slice(0,3).map(f=>{
+   const[k,l]=fileKind(f.name);return`<button class="file" onclick="openFile('${f.id}')">
+   <span class="fic ${k}">${l}</span><span><b>${esc(f.name)}</b><small>${fmtBytes(new Blob([f.content]).size)} · ${ago(f.updated)}</small></span></button>`}).join("")
+  :'<div class="empty">No files yet.</div>';
+ $("histList").innerHTML=S.chats.length?[...S.chats].sort((a,b)=>b.updated-a.updated).slice(0,3).map(c=>`
+  <button class="hist" onclick="openChat('${c.id}')"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg></span>
+   <span><b>${esc(c.title)}</b><small>${c.messages.length} messages · ${modelName(c.model)}</small></span><time>${ago(c.updated)}</time></button>`).join("")
+  :'<div class="empty">No conversations yet.</div>';
+ const last=[...S.chats].sort((a,b)=>b.updated-a.updated)[0];
+ if(last&&last.messages.length){const m=last.messages[last.messages.length-1];
+   $("lastChatBubble").textContent=m.text.slice(0,180)+(m.text.length>180?"…":"");
+   $("lastChatMeta").textContent=(m.role==="ai"?"Nova":"You")+" · "+ago(m.time)}
+ const used=(localStorage.getItem("novara_v1")||"").length;
+ $("adStorage").textContent=fmtBytes(used);
+ $("adChats").textContent=S.chats.length;
+ $("adMsgs").textContent=S.chats.reduce((a,c)=>a+c.messages.length,0)+" messages";
+ $("adProjects").textContent=S.projects.length;$("adFiles").textContent=S.files.length;
+ $("adMemory").textContent=S.memory.length;
+ $("autosaveSwitch").classList.toggle("on",S.autosave);
+}
+function renderChat(){
+ const c=S.chats.find(x=>x.id===S.activeChat);
+ $("chatModelBadge").textContent=modelName(S.model);
+ $("chatSub").textContent="Preferred model: "+modelName(S.model)+" · backend connection coming soon";
+ if(!c){$("chatBox").innerHTML='<div class="empty">Start a new conversation below.</div>';$("chatTitle").textContent="New conversation";return}
+ $("chatTitle").textContent=c.title;
+ $("chatBox").innerHTML=c.messages.map(m=>`
+  <div class="msg ${m.role==="ai"?"ai":"me"}"><span class="mav">${m.role==="ai"?"N":esc((S.user.name||"U").charAt(0).toUpperCase())}</span>
+  <div class="mbody">${esc(m.text)}<small>${m.role==="ai"?"Nova":"You"} · ${ago(m.time)}</small></div></div>`).join("");
+ $("chatBox").scrollTop=$("chatBox").scrollHeight;
+}
+function ensureChat(){let c=S.chats.find(x=>x.id===S.activeChat);
+ if(!c){c={id:uid(),title:"New conversation",model:S.model,updated:Date.now(),messages:[]};S.chats.unshift(c);S.activeChat=c.id}return c}
+function pushMsg(text){
+ const c=ensureChat();c.messages.push({role:"me",text,time:Date.now()});
+ if(c.title==="New conversation")c.title=text.slice(0,42);
+ c.model=S.model;c.updated=Date.now();save();renderChat();
+ const box=$("chatBox");const t=document.createElement("div");t.className="msg ai";t.id="typingRow";
+ t.innerHTML='<span class="mav">N</span><div class="mbody"><span class="typing"><i></i><i></i><i></i></span></div>';
+ box.appendChild(t);box.scrollTop=box.scrollHeight;
+ setTimeout(()=>{t.remove();
+  c.messages.push({role:"ai",text:"আসসালামু আলাইকুম "+(S.user.name||"")+" 🌸 আপনার মেসেজটা এই ডিভাইসে সেভ হয়েছে। সত্যি কথা হলো, Phase 1-এ AI ব্যাকএন্ড এখনো সংযুক্ত নয়, তাই আমি এখন আসল AI উত্তর বানাতে পারছি না। ব্যাকএন্ডে "+modelName(S.model)+" যুক্ত হলেই এখান থেকে সরাসরি উত্তর পাবেন ইনশাআল্লাহ। ততদিন Workspace-এ প্রজেক্ট ও ফাইল নিয়ে কাজ করতে পারেন।",time:Date.now()});
+  c.updated=Date.now();save();renderAll()},900);
+}
+function sendChat(e){e.preventDefault();const v=$("chatInput").value.trim();if(!v)return false;$("chatInput").value="";pushMsg(v);return false}
+function heroAsk(e){e.preventDefault();const v=$("heroInput").value.trim();if(!v){go("chat");return false}$("heroInput").value="";go("chat");pushMsg(v);return false}
+function quickAsk(prefix){go("chat");$("chatInput").value=prefix;$("chatInput").focus()}
+function newChat(){const c={id:uid(),title:"New conversation",model:S.model,updated:Date.now(),messages:[]};
+ S.chats.unshift(c);S.activeChat=c.id;save();go("chat");$("chatInput").focus()}
+function openChat(id){S.activeChat=id;save();go("chat")}
+function deleteChat(id){if(!confirm("Delete this conversation from this device?"))return;
+ S.chats=S.chats.filter(c=>c.id!==id);if(S.activeChat===id)S.activeChat=S.chats[0]?.id||null;save();renderAll();toast("Conversation deleted")}
+
+/* workspace */
+function activeProject(){return S.projects.find(p=>p.id===S.activeProject)||S.projects[0]}
+function activeFile(){return S.files.find(f=>f.id===S.activeFile)}
+function renderWorkspace(){
+ const q=($("wsSearch")?.value||"").toLowerCase();
+ const projs=S.projects.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.desc||"").toLowerCase().includes(q));
+ $("wsProjects").innerHTML=projs.length?projs.map(p=>`
+  <button class="proj" onclick="openProject('${p.id}')"><span class="thumb ${p.thumb||""}"></span>
+   <span><b>${esc(p.name)} ${p.id===S.activeProject?'<span class="badge ok">OPEN</span>':""}</b>
+   <small>${esc(p.desc||"")} · ${S.files.filter(f=>f.projectId===p.id).length} files · ${ago(p.updated)}</small>
+   <span class="bar"><i style="width:${p.progress||0}%"></i></span></span><span class="pct">${p.progress||0}%</span></button>`).join("")
+  :'<div class="empty">No matching projects.</div>';
+ const p=activeProject();
+ $("explorerSub").textContent=p?("Files in “"+p.name+"”"):"Create a project first";
+ const files=p?S.files.filter(f=>f.projectId===p.id&&(!q||f.name.toLowerCase().includes(q))):[];
+ $("wsFiles").innerHTML=files.length?files.map(f=>{const[k,l]=fileKind(f.name);return`
+  <button class="file ${f.id===S.activeFile?"sel":""}" onclick="openFile('${f.id}',true)">
+   <span class="fic ${k}">${l}</span><span><b>${esc(f.name)}</b><small>${fmtBytes(new Blob([f.content]).size)} · ${ago(f.updated)}</small></span></button>`}).join("")
+  :'<div class="empty">No files in this project yet.</div>';
+ const f=activeFile();
+ if(f&&document.activeElement!==$("code")){$("code").value=f.content}
+ $("editorName").textContent=f?f.name:"No file selected";
+ $("editorState").textContent=f?(S.autosave?"AUTO-SAVE ON":"LOCAL"):"LOCAL";
+ updateLines();
+}
+function openProject(id){S.activeProject=id;const f=S.files.find(x=>x.projectId===id);
+ S.activeFile=f?f.id:null;save();go("workspace")}
+function openFile(id,stay){const f=S.files.find(x=>x.id===id);if(!f)return;
+ S.activeFile=id;S.activeProject=f.projectId;save();
+ if(stay)renderWorkspace();else go("workspace");
+ $("code").value=f.content;updateLines()}
+function createProject(){const name=prompt("Project name:");if(!name||!name.trim())return;
+ const desc=prompt("Short description (optional):")||"";
+ const p={id:uid(),name:name.trim(),desc:desc.trim(),progress:0,updated:Date.now(),thumb:["","t2","t3"][S.projects.length%3]};
+ S.projects.unshift(p);S.activeProject=p.id;S.activeFile=null;save();go("workspace");toast("Project created")}
+function renameProject(){const p=activeProject();if(!p)return toast("No project selected");
+ const name=prompt("New project name:",p.name);if(!name||!name.trim())return;
+ p.name=name.trim();p.updated=Date.now();save();renderAll();toast("Project renamed")}
+function deleteProject(){const p=activeProject();if(!p)return toast("No project selected");
+ if(!confirm("Delete project “"+p.name+"” and its files from this device?"))return;
+ S.files=S.files.filter(f=>f.projectId!==p.id);S.projects=S.projects.filter(x=>x.id!==p.id);
+ S.activeProject=S.projects[0]?.id||null;S.activeFile=S.files.find(f=>f.projectId===S.activeProject)?.id||null;
+ save();renderAll();toast("Project deleted")}
+function createFile(){const p=activeProject();if(!p)return toast("Create a project first");
+ const name=prompt("File name (e.g. app.js, notes.md):","untitled.txt");if(!name||!name.trim())return;
+ if(S.files.some(f=>f.projectId===p.id&&f.name===name.trim()))return toast("A file with that name already exists");
+ const f={id:uid(),projectId:p.id,name:name.trim(),content:"",updated:Date.now()};
+ S.files.unshift(f);S.activeFile=f.id;p.updated=Date.now();save();renderWorkspace();
+ $("code").value="";updateLines();$("code").focus();toast("File created")}
+function importFile(e){const file=e.target.files[0];e.target.value="";if(!file)return;
+ const p=activeProject();if(!p)return toast("Create a project first");
+ if(file.size>1048576)return toast("File too large for local storage (max 1 MB)");
+ file.text().then(text=>{const f={id:uid(),projectId:p.id,name:file.name,content:text,updated:Date.now()};
+  S.files.unshift(f);S.activeFile=f.id;save();renderWorkspace();$("code").value=text;updateLines();toast("Imported "+file.name)})
+ .catch(()=>toast("Could not read that file as text"))}
+let saveTimer;
+function codeChanged(){updateLines();$("editorState").textContent="UNSAVED";
+ if(S.autosave){clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveFile(true),700)}}
+function saveFile(silent){const f=activeFile();if(!f){if(!silent)toast("No file selected");return}
+ f.content=$("code").value;f.updated=Date.now();
+ const p=activeProject();if(p)p.updated=Date.now();
+ save();$("editorState").textContent="SAVED ✓";if(!silent)toast("Saved on this device");renderHome()}
+function downloadFile(){const f=activeFile();if(!f)return toast("No file selected");saveFile(true);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain"}));
+ a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Downloading "+f.name)}
+function deleteFile(){const f=activeFile();if(!f)return toast("No file selected");
+ if(!confirm("Delete “"+f.name+"” from this device?"))return;
+ S.files=S.files.filter(x=>x.id!==f.id);
+ S.activeFile=S.files.find(x=>x.projectId===S.activeProject)?.id||null;save();renderAll();
+ const nf=activeFile();$("code").value=nf?nf.content:"";updateLines();toast("File deleted")}
+function updateLines(){const n=($("code").value.match(/\n/g)||[]).length+1;
+ $("linenos").innerHTML=Array.from({length:n},(_,i)=>i+1).join("<br>");syncLines()}
+function syncLines(){$("linenos").scrollTop=$("code").scrollTop}
+
+/* history + memory */
+function renderHistory(){
+ const q=($("histSearch")?.value||"").toLowerCase();
+ const chats=[...S.chats].sort((a,b)=>b.updated-a.updated)
+  .filter(c=>!q||c.title.toLowerCase().includes(q)||c.messages.some(m=>m.text.toLowerCase().includes(q)));
+ $("histFull").innerHTML=chats.length?chats.map(c=>`
+  <div class="hist"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg></span>
+   <button style="text-align:left;flex:1;min-width:0" onclick="openChat('${c.id}')"><b>${esc(c.title)}</b>
+   <small>${c.messages.length} messages · ${modelName(c.model)} · ${ago(c.updated)}</small></button>
+   <button class="btn danger sm" onclick="deleteChat('${c.id}')">Delete</button></div>`).join("")
+  :'<div class="empty">No conversations found.</div>';
+ $("memoryList").innerHTML=S.memory.length?S.memory.map(m=>`
+  <div class="kv"><span style="color:var(--txt)">${esc(m.text)}<br><small style="color:var(--mut2)">${ago(m.time)}</small></span>
+  <button class="btn danger sm" onclick="deleteMemory('${m.id}')">Delete</button></div>`).join("")
+  :'<div class="empty">No memory notes yet.</div>';
+}
+function addMemory(e){e.preventDefault();const v=$("memoryInput").value.trim();if(!v)return false;
+ S.memory.unshift({id:uid(),text:v,time:Date.now()});$("memoryInput").value="";save();renderAll();toast("Memory note saved");return false}
+function deleteMemory(id){S.memory=S.memory.filter(m=>m.id!==id);save();renderAll();toast("Memory note deleted")}
+
+/* admin + settings */
+function renderAdmin(){
+ const used=(localStorage.getItem("novara_v1")||"").length;
+ const rows=[["Projects",S.projects.length],["Files",S.files.length],
+  ["Conversations",S.chats.length],["Messages",S.chats.reduce((a,c)=>a+c.messages.length,0)],
+  ["Memory notes",S.memory.length],["Local storage used",fmtBytes(used)],
+  ["Preferred model",modelName(S.model)],["AI backend","Not connected yet (Coming Soon)"]];
+ $("adminStats").innerHTML=rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
+ $("adminAccount").innerHTML=
+  `<div class="kv"><span>Name</span><b>${esc(S.user.name||"—")}</b></div>
+   <div class="kv"><span>Email</span><b>${esc(S.user.email||"Not set")}</b></div>
+   <div class="kv"><span>Status</span><b>${S.user.signedIn?"Signed in (local demo)":"Guest (local demo)"}</b></div>
+   <div class="kv"><span>Role</span><b>Owner / Admin</b></div>`;
+ $("soonList").innerHTML=SOON.map(s=>`<div class="soon"><div><b>${s[0]}</b><p>${s[1]}</p></div><span class="badge soon">COMING SOON</span></div>`).join("");
+}
+function renderSettings(){
+ if(document.activeElement!==$("setName"))$("setName").value=S.user.name||"";
+ if(document.activeElement!==$("setEmail"))$("setEmail").value=S.user.email||"";
+ $("setLang").value=S.lang||"bn";
+ renderModels($("modelListFull"),true);
+ $("autosaveSwitch2").classList.toggle("on",S.autosave);
+ $("notifSwitch").classList.toggle("on",!!S.notif);
+}
+function saveProfile(){S.user.name=$("setName").value.trim()||"Friend";
+ S.user.email=$("setEmail").value.trim();S.lang=$("setLang").value;save();renderAll();toast("Profile saved")}
+function toggleAutosave(){S.autosave=!S.autosave;save();renderAll();toast("Auto-Save "+(S.autosave?"on":"off"))}
+function toggleNotif(){S.notif=!S.notif;save();renderSettings();
+ toast(S.notif?"Preference saved — push arrives with backend":"Notifications preference off")}
+function exportData(){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+ a.download="novara-ai-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup downloaded")}
+function importData(e){const file=e.target.files[0];e.target.value="";if(!file)return;
+ file.text().then(t=>{const data=JSON.parse(t);
+  if(!data||!Array.isArray(data.projects)||!Array.isArray(data.chats))throw new Error("bad");
+  S=Object.assign(seed(),data);save();renderAll();toast("Backup imported")})
+ .catch(()=>toast("That file is not a valid NOVARA backup"))}
+function resetData(){if(!confirm("Erase ALL NOVARA AI data from this device? This cannot be undone."))return;
+ localStorage.removeItem("novara_v1");S=seed();save();renderAll();
+ const f=activeFile();$("code").value=f?f.content:"";updateLines();toast("Local data erased — fresh workspace ready")}
+
+/* auth (local demo) */
+function openAuth(){$("authModal").classList.add("open");
+ $("authForm").style.display=S.user.signedIn?"none":"block";
+ $("authSigned").style.display=S.user.signedIn?"block":"none";
+ $("authName").value=S.user.name||"";$("authEmail").value=S.user.email||"";
+ $("authWho").textContent=(S.user.name||"")+(S.user.email?" · "+S.user.email:"")}
+function closeAuth(){$("authModal").classList.remove("open")}
+function signIn(){const name=$("authName").value.trim();if(!name)return toast("Please enter your name");
+ S.user.name=name;S.user.email=$("authEmail").value.trim();S.user.signedIn=true;save();closeAuth();renderAll();
+ toast("আসসালামু আলাইকুম "+name+" 🌸 (local demo)")}
+function signOut(){S.user.signedIn=false;save();closeAuth();renderAll();toast("Signed out of local demo")}
+
+function renderAll(){renderHome();renderChat();renderWorkspace();renderHistory();renderAdmin();renderSettings()}
+
+/* Jarvis core canvas */
+(function(){const cv=$("core"),ctx=cv.getContext("2d");let t=0;
+ function resize(){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2}
+ resize();addEventListener("resize",resize);
+ const stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,p:Math.random()*6.28}));
+ function draw(){t+=.008;const W=cv.width,H=cv.height,cx=W/2,cy=H/2;
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{ctx.globalAlpha=.35+.55*Math.abs(Math.sin(t*2+s.p));
+   ctx.fillStyle="#c4b5fd";ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r*2,0,6.29);ctx.fill()});
+  ctx.globalAlpha=1;
+  for(let i=0;i<5;i++){const rx=(150+i*52)*2*(W/1000+.35),ry=rx*.34,rot=-.32+i*.05;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
+   ctx.strokeStyle=`rgba(167,139,250,${.5-i*.08})`;ctx.lineWidth=2.2;
+   ctx.setLineDash([rx*.5,rx*.22]);ctx.lineDashOffset=-t*(60+i*26)*(i%2?-1:1);
+   ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.29);ctx.stroke();ctx.restore()}
+  for(let i=0;i<3;i++){const a=t*(1.1+i*.45)+i*2.1,rx=(205+i*55)*2*(W/1000+.35),ry=rx*.34,rot=-.32;
+   const x0=Math.cos(a)*rx,y0=Math.sin(a)*ry;
+   const x=cx+x0*Math.cos(rot)-y0*Math.sin(rot),y=cy+x0*Math.sin(rot)+y0*Math.cos(rot);
+   const g=ctx.createRadialGradient(x,y,0,x,y,26);
+   g.addColorStop(0,"rgba(233,213,255,1)");g.addColorStop(.35,"rgba(168,85,247,.85)");g.addColorStop(1,"rgba(168,85,247,0)");
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,26,0,6.29);ctx.fill()}
+  const pulse=1+Math.sin(t*3)*.05,R=88*2*(W/1000+.35)*pulse;
+  let g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*2.1);
+  g.addColorStop(0,"rgba(245,243,255,.95)");g.addColorStop(.22,"rgba(196,181,253,.9)");
+  g.addColorStop(.48,"rgba(139,92,246,.55)");g.addColorStop(1,"rgba(76,29,149,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*2.1,0,6.29);ctx.fill();
+  for(let i=0;i<26;i++){const a=t*2.4+i*(6.29/26),rr=R*(.55+.4*Math.sin(t*4+i));
+   ctx.strokeStyle="rgba(233,213,255,.5)";ctx.lineWidth=1.6;ctx.beginPath();
+   ctx.arc(cx,cy,rr,a,a+.7);ctx.stroke()}
+  requestAnimationFrame(draw)}
+ draw()})();
+
+save();renderAll();
+</script>
+</body>
+</html>
