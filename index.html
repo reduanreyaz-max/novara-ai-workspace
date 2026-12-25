@@ -9,9 +9,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix12-logo">
-<link rel="icon" type="image/svg+xml" href="assets/nextgen-logo.svg">
-<link rel="apple-touch-icon" href="assets/nextgen-logo.svg">
+<meta name="novara-version" content="20261225fix13-logo-options">
+<link rel="icon" id="faviconLink" type="image/svg+xml" href="assets/nextgen-logo.svg">
+<link rel="apple-touch-icon" id="touchIconLink" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -574,7 +574,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
       </div>
     </div>
   </div>
-  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix12-logo · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix12-logo যোগ করে খুলুন।</small></footer>
+  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix13-logo-options · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix13-logo-options যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -671,6 +671,11 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
   <div class="card panel"><h3>🎨 Interface ও Nova Character</h3><p class="psub">কালার বা সাদা-কালো interface বেছে নিন, আর পছন্দের Nova character সিলেক্ট করুন। পছন্দ এই ফোনেই সেভ থাকবে।</p>
     <div class="themepick"><button type="button" id="themeColor" onclick="setTheme('color')">🌈 কালার Interface<small>Purple · Neon HUD</small></button>
     <button type="button" id="themeBW" onclick="setTheme('bw')">⬛⬜ সাদা-কালো Interface<small>Black &amp; White</small></button></div>
+    <p class="psub" style="margin:14px 0 0"><b>লোগো বেছে নিন</b> — যার যেটা পছন্দ, সেটাই ব্যবহার করতে পারবেন।</p>
+    <div class="themepick" style="grid-template-columns:1fr 1fr 1fr">
+    <button type="button" id="logoColor" onclick="setLogoStyle('color')"><img src="assets/nextgen-logo.svg" alt="" style="width:44px;height:44px;border-radius:10px;display:block;margin-bottom:6px">কালার লোগো<small>Neon</small></button>
+    <button type="button" id="logoWhite" onclick="setLogoStyle('white')"><img src="assets/logo-white.svg" alt="" style="width:44px;height:44px;border-radius:10px;display:block;margin-bottom:6px">সাদা লোগো<small>কালো পটভূমি</small></button>
+    <button type="button" id="logoBlack" onclick="setLogoStyle('black')"><img src="assets/logo-black.svg" alt="" style="width:44px;height:44px;border-radius:10px;display:block;margin-bottom:6px">কালো লোগো<small>সাদা পটভূমি</small></button></div>
     <div class="charpick" id="charPickSettings" style="justify-content:flex-start"></div></div>
   <div class="card panel"><h3>Profile</h3><p class="psub">Shown in the welcome greeting and chat.</p>
     <div class="field"><label>DISPLAY NAME</label><input id="setName" placeholder="Your name"></div>
@@ -839,7 +844,7 @@ const SOON=[
 ];
 function seed(){return{
  user:{name:"Reduan",email:"",signedIn:false},
- model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",character:"maroon",theme:"color",autosave:true,notif:false,lang:"bn",
+ model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",character:"maroon",theme:"color",logoStyle:"color",autosave:true,notif:false,lang:"bn",
  projects:[
   {id:"p1",name:"NextGen Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
   {id:"p2",name:"Madrasa Website",desc:"Hamius Sunnah International Madrasa",progress:45,updated:Date.now()-86400000,thumb:"t2"},
@@ -1174,7 +1179,12 @@ function applyLook(){
  if(!CHARACTERS[S.character])S.character="maroon";
  if(S.theme!=="bw")S.theme="color";
  document.body.classList.toggle("bw",S.theme==="bw");
- const bl=$("brandLogo");if(bl&&window.NOVARA_ASSETS?.logo)bl.src=window.NOVARA_ASSETS.logo;
+ if(!["color","white","black"].includes(S.logoStyle))S.logoStyle="color";
+ const bl=$("brandLogo");const logoSrc={color:window.NOVARA_ASSETS?.logo,white:window.NOVARA_ASSETS?.logoWhite,black:window.NOVARA_ASSETS?.logoBlack}[S.logoStyle];
+ if(bl&&logoSrc)bl.src=logoSrc;
+ const logoFile={color:"assets/nextgen-logo.svg",white:"assets/logo-white.svg",black:"assets/logo-black.svg"}[S.logoStyle];
+ ["faviconLink","touchIconLink"].forEach(id=>{const el=$(id);if(el)el.href=logoFile});
+ [["logoColor","color"],["logoWhite","white"],["logoBlack","black"]].forEach(([id,v])=>{const el=$(id);if(el){el.classList.toggle("on",S.logoStyle===v);el.setAttribute("aria-pressed",S.logoStyle===v)}});
  const ci=$("novaCharImg");if(ci&&window.NOVARA_ASSETS?.characters?.[S.character])ci.src=window.NOVARA_ASSETS.characters[S.character];
  const html=Object.entries(CHARACTERS).map(([id,c])=>`<button type="button" class="${S.character===id?"on":""}" onclick="setCharacter('${id}')" aria-pressed="${S.character===id}"><img class="thumb" alt="" src="${window.NOVARA_ASSETS?.characters?.[id]||""}">${c.name}</button>`).join("");
  ["charPickHome","charPickSettings"].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
@@ -1182,6 +1192,7 @@ function applyLook(){
 }
 document.addEventListener("pointermove",e=>{const st=document.querySelector(".avatar-stage");if(!st)return;const r=st.getBoundingClientRect();if(e.clientY<r.top-80||e.clientY>r.bottom+80)return;const x=((e.clientX-r.left)/r.width-.5)*10,y=((e.clientY-r.top)/r.height-.5)*7;st.style.setProperty("--px",x.toFixed(1)+"px");st.style.setProperty("--py",y.toFixed(1)+"px")},{passive:true});
 function setCharacter(id){S.character=id;save();applyLook();toast("Nova character: "+CHARACTERS[id].name)}
+function setLogoStyle(v){S.logoStyle=v;save();applyLook();toast(v==="white"?"সাদা লোগো চালু":v==="black"?"কালো লোগো চালু":"কালার লোগো চালু")}
 function setTheme(t){S.theme=t;save();applyLook();toast(t==="bw"?"সাদা-কালো interface চালু":"কালার interface চালু")}
 function renderSettings(){applyLook();
  if(document.activeElement!==$("setName"))$("setName").value=S.user.name||"";

@@ -56,3 +56,19 @@ The NextGen AI winged-emblem logo (AI circuit glow) is embedded in this repo —
 - `assets.js` — `window.NextGen_ASSETS.logo` (512px WebP data URI of the winged-emblem AI-circuit logo) used in the header, plus the three selectable Nova characters
 - `manifest.webmanifest` — PWA name/icons/theme for WebView/TWA wrapping
 Developer: use `assets/nextgen-logo.svg` (or the logo data URI in `assets.js`) as the launcher icon source.
+
+## Logo options & adaptive icon (APK)
+Settings lets each user pick the logo: **color** (neon), **white** (white emblem
+on black) or **black** (black emblem on white) — choice saved on device.
+Files: `assets/nextgen-logo.svg`, `assets/logo-white.svg`, `assets/logo-black.svg`
+(PNG versions alongside for the APK developer).
+
+Android adaptive icon (safe padding built in — emblem stays inside the
+264/432 safe zone, so circle/squircle/box launcher masks will not cut it):
+- Foreground: `assets/icons/adaptive-foreground-color.svg` /
+  `adaptive-foreground-white.svg` / `adaptive-foreground-black.svg`
+  (PNG versions alongside, 432×432, transparent)
+- Background: `assets/icons/adaptive-background-black.svg` or
+  `adaptive-background-white.svg` (or a plain color in the adaptive-icon XML)
+- PWA maskable icons: `assets/icons/maskable.svg`, `maskable-white.svg`
+  (declared `purpose: maskable` in `manifest.webmanifest`; PNG 192/512 alongside)

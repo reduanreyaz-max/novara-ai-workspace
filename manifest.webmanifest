@@ -1,1 +1,42 @@
-{"name": "NextGen AI", "short_name": "NextGen AI", "description": "NextGen AI — Modular AI Workspace by The Next Gen", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#020806", "theme_color": "#020806", "icons": [{"src": "assets/nextgen-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
+{
+  "name": "NextGen AI",
+  "short_name": "NextGen AI",
+  "description": "NextGen AI \u2014 Modular AI Workspace by The Next Gen",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#020806",
+  "theme_color": "#020806",
+  "icons": [
+    {
+      "src": "assets/nextgen-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo-white.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo-black.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/maskable-white.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
