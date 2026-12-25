@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix3">
+<meta name="novara-version" content="20261225fix4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120733'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%23a78bfa' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -336,7 +336,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
 .actioncard .openbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;background:linear-gradient(135deg,#00e676,#00b0ff);color:#02150d;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer}
 .actioncard input{width:100%;margin:0 0 10px;background:rgba(3,20,14,.85);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:0;font-size:16px;color:var(--txt)}
 .cmdex{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cmdex button{padding:9px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(5,36,26,.7);color:#8affd1;font-size:12.5px;font-weight:700;text-align:left}
-.cmdhint{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:10px;text-align:center}.field select,.field input{font-size:16px}input[type=range]{width:100%;accent-color:#00e676;height:34px}.voicegrid{display:grid;gap:12px}.voicegrid label{font-size:13px;font-weight:700;color:var(--mut)}.contactrow{display:grid;gap:10px}.contactrow input,.contactrow textarea{background:rgba(3,20,14,.8);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;font-size:16px}
+.cmdhint{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:10px;text-align:center}.field select,.field input{font-size:16px}input[type=range]{width:100%;accent-color:#00e676;height:34px}.voicegrid{display:grid;gap:12px}.voicepresets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.voicepreset{padding:15px 10px;border-radius:16px;border:1px solid var(--line);background:rgba(3,20,14,.8);color:var(--txt);font-size:16px;font-weight:800;cursor:pointer}.voicepreset small{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--mut)}.voicepreset.on{border-color:#00e676;background:linear-gradient(135deg,rgba(0,230,118,.28),rgba(0,191,255,.18));box-shadow:0 0 18px rgba(0,230,118,.35)}.voicegrid label{font-size:13px;font-weight:700;color:var(--mut)}.contactrow{display:grid;gap:10px}.contactrow input,.contactrow textarea{background:rgba(3,20,14,.8);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;font-size:16px}
 </style>
 </head>
 <body>
@@ -487,7 +487,7 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
       </div>
     </div>
   </div>
-  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix3 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix3 যোগ করে খুলুন।</small></footer>
+  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix4 · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix4 যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -616,11 +616,16 @@ body.listening .avatar-stage::before{box-shadow:0 0 60px rgba(251,113,133,.55),i
     <div class="autosave" style="margin-top:11px"><button class="switch" id="ttsSwitch" onclick="toggleTts()"></button>
       <div><b>Spoken Reply (TTS)</b><small>Nova-র উত্তর কণ্ঠে শুনুন (browser voice)</small></div></div>
     <div class="voicegrid" style="margin-top:16px">
+      <div><label style="display:block;margin-bottom:8px">কণ্ঠ বেছে নিন</label>
+      <div class="voicepresets">
+        <button type="button" class="voicepreset" id="presetMale" onclick="setVoicePreset('male')">👨 পুরুষ কণ্ঠ<small>Male voice · শুনে দেখুন</small></button>
+        <button type="button" class="voicepreset" id="presetFemale" onclick="setVoicePreset('female')">👩 মহিলা কণ্ঠ<small>Female voice · শুনে দেখুন</small></button>
+      </div></div>
       <div class="field" style="margin:0"><label>🎙️ VOICE বেছে নিন (বাংলা আগে)</label><select id="voiceSel" onchange="saveVoicePrefs()"><option value="">Auto — বাংলা voice</option></select></div>
       <label>কথার গতি <span id="rateVal"></span><input type="range" id="voiceRate" min="0.6" max="1.4" step="0.05" oninput="saveVoicePrefs()"></label>
       <label>কণ্ঠের সুর (Pitch) <span id="pitchVal"></span><input type="range" id="voicePitch" min="0.7" max="1.5" step="0.05" oninput="saveVoicePrefs()"></label>
       <div class="rowbtns" style="margin-top:2px"><button class="btn sm" onclick="testVoice()">▶️ Test voice শুনুন</button><button class="btn ghost sm" onclick="speechSynthesis&&speechSynthesis.cancel()">■ থামান</button></div>
-      <p class="psub" style="margin:0">ফোনে বাংলা voice না থাকলে কাছের voice চলবে। Chrome-এ সাধারণত ভালো voice পাওয়া যায়।</p>
+      <p class="psub" id="voiceNote" style="margin:0">সত্যি কথা: ওয়েবসাইট শুধু আপনার ফোন/ব্রাউজারে থাকা voice-ই ব্যবহার করতে পারে, বাইরে থেকে নতুন মহিলা voice যোগ করতে পারে না। ফোনে মহিলা voice থাকলে মহিলা বাটন সেটাই বেছে নেবে; না থাকলে একই voice-এ সুর (pitch) উঁচু করে মহিলা কণ্ঠের মতো শোনানো হবে।</p>
     </div>
   </div>
   <div class="card panel"><h3>Your Data</h3><p class="psub">Export a real backup file, import it back, or erase everything from this device.</p>
@@ -742,7 +747,7 @@ const SOON=[
 ];
 function seed(){return{
  user:{name:"Reduan",email:"",signedIn:false},
- model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",autosave:true,notif:false,lang:"bn",
+ model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",autosave:true,notif:false,lang:"bn",
  projects:[
   {id:"p1",name:"NOVARA Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
   {id:"p2",name:"Madrasa Website",desc:"Hamius Sunnah International Madrasa",progress:45,updated:Date.now()-86400000,thumb:"t2"},
@@ -1144,20 +1149,55 @@ function toggleTts(){S.tts=!S.tts;save();renderAll();
  if(S.tts)speak("আসসালামু আলাইকুম, এখন থেকে উত্তর কণ্ঠে শুনতে পাবেন ইনশাআল্লাহ।");
  else if(window.speechSynthesis)speechSynthesis.cancel();
  toast("Spoken reply "+(S.tts?"on":"off"))}
+const FEMALE_VOICE=/female|woman|zira|aria|jenny|sara|emma|joanna|salli|kimberly|amy|ivy|priya|heera|kalyani|veena|lekha|ananya|divya|neha|pooja|aditi|swara|kajal|tania|fatima|ayesha|nusrat|sharmin/i;
+const MALE_VOICE=/\bmale\b|\bman\b|david|daniel|alex|fred|james|rishi|arjun|hemant|george|ryan|christopher|eric|guy|prabhat|rahim|karim|hasan|tanvir|arif/i;
+function voiceGender(v){const n=v.name||"";if(FEMALE_VOICE.test(n))return"female";if(MALE_VOICE.test(n))return"male";return""}
+function pickVoice(){
+ const vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+ if(S.voiceName){const exact=vs.find(v=>v.name===S.voiceName);if(exact)return exact}
+ const bn=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("bn"));
+ if(S.voicePreset){
+  const bnMatch=bn.find(v=>voiceGender(v)===S.voicePreset);
+  if(bnMatch)return bnMatch;
+  if(bn.length)return bn[0]; /* Bengali pronunciation first; pitch preset changes the tone */
+  const anyMatch=vs.find(v=>voiceGender(v)===S.voicePreset);
+  if(anyMatch)return anyMatch;
+ }
+ return bn[0]||vs.find(v=>v.lang&&v.lang.startsWith((S.lang==="en"?"en":"bn")))||vs[0]||null}
+function voicePresetUI(){
+ const m=$("presetMale"),f=$("presetFemale");if(!m||!f)return;
+ m.classList.toggle("on",S.voicePreset==="male");f.classList.toggle("on",S.voicePreset==="female");
+ const note=$("voiceNote");
+ if(note&&window.speechSynthesis){
+  const vs=speechSynthesis.getVoices(),bn=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("bn"));
+  const fem=vs.filter(v=>voiceGender(v)==="female").length;
+  note.textContent="সত্যি কথা: ওয়েবসাইট শুধু আপনার ফোন/ব্রাউজারে থাকা voice-ই ব্যবহার করতে পারে, বাইরে থেকে নতুন মহিলা voice যোগ করতে পারে না। এই ফোনে এখন "+vs.length+"টি voice পাওয়া গেছে (বাংলা "+bn.length+"টি, মহিলা নামের "+fem+"টি)। মহিলা voice থাকলে মহিলা বাটন সেটাই বেছে নেবে; না থাকলে একই বাংলা voice-এ সুর (pitch) উঁচু করে মহিলা কণ্ঠের মতো শোনানো হবে।";
+ }}
+function setVoicePreset(kind){
+ S.voicePreset=kind;
+ if(kind==="female"){S.voicePitch=1.35;S.voiceRate=.98}else{S.voicePitch=.85;S.voiceRate=.95}
+ const vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+ const bnMatch=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("bn")&&voiceGender(v)===kind);
+ S.voiceName=bnMatch?bnMatch.name:"";
+ if($("voiceSel"))$("voiceSel").value=S.voiceName;
+ if($("voiceRate"))$("voiceRate").value=S.voiceRate;
+ if($("voicePitch"))$("voicePitch").value=S.voicePitch;
+ save();voiceLabels();voicePresetUI();
+ toast(kind==="female"?"👩 মহিলা কণ্ঠ চালু":"👨 পুরুষ কণ্ঠ চালু");
+ testVoice()}
 function loadVoices(){if(!window.speechSynthesis)return;const sel=$("voiceSel");if(!sel)return;
  const vs=speechSynthesis.getVoices().slice().sort((a,b)=>((b.lang||"").startsWith("bn")?1:0)-((a.lang||"").startsWith("bn")?1:0));
- sel.innerHTML='<option value="">Auto — বাংলা voice</option>'+vs.map(v=>`<option value="${v.name.replace(/"/g,"&quot;")}">${v.name} (${v.lang})</option>`).join("");
- sel.value=S.voiceName||"";$("voiceRate").value=S.voiceRate||.95;$("voicePitch").value=S.voicePitch||1.05;voiceLabels()}
+ sel.innerHTML='<option value="">Auto — বাংলা voice</option>'+vs.map(v=>`<option value="${v.name.replace(/"/g,"&quot;")}">${v.name} (${v.lang})${voiceGender(v)==="female"?" 👩":voiceGender(v)==="male"?" 👨":""}</option>`).join("");
+ sel.value=S.voiceName||"";$("voiceRate").value=S.voiceRate||.95;$("voicePitch").value=S.voicePitch||1.05;voiceLabels();voicePresetUI()}
 function voiceLabels(){if($("rateVal"))$("rateVal").textContent="("+Number(S.voiceRate||.95).toFixed(2)+"x)";if($("pitchVal"))$("pitchVal").textContent="("+Number(S.voicePitch||1.05).toFixed(2)+")"}
 function saveVoicePrefs(){S.voiceName=$("voiceSel").value;S.voiceRate=parseFloat($("voiceRate").value);S.voicePitch=parseFloat($("voicePitch").value);save();voiceLabels()}
-function testVoice(){speak("আসসালামু আলাইকুম স্যার, আমি Nova। মিষ্টি করে কথা বলছি, শুনতে কেমন লাগছে?")}
+function testVoice(){speak(S.voicePreset==="female"?"আসসালামু আলাইকুম স্যার, আমি Nova। এখন মহিলা কণ্ঠে মিষ্টি করে কথা বলছি, শুনতে কেমন লাগছে?":S.voicePreset==="male"?"আসসালামু আলাইকুম স্যার, আমি Nova। এখন পুরুষ কণ্ঠে কথা বলছি, শুনতে কেমন লাগছে?":"আসসালামু আলাইকুম স্যার, আমি Nova। মিষ্টি করে কথা বলছি, শুনতে কেমন লাগছে?")}
 function speak(text){if(!window.speechSynthesis){toast("এই browser-এ voice output নেই");return}
  speechSynthesis.cancel();
  const clean=String(text).replace(/[*#`_>\[\]]/g,"").slice(0,600);
  const u=new SpeechSynthesisUtterance(clean);
  u.lang=(S.lang==="en")?"en-US":"bn-BD";u.rate=S.voiceRate||.95;u.pitch=S.voicePitch||1.05;
- const vs=speechSynthesis.getVoices();
- const v=vs.find(v=>v.name===S.voiceName)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("bn"))||vs.find(v=>v.lang&&v.lang.startsWith(u.lang.slice(0,2)));
+ const v=pickVoice();
  if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u)}
 function contactDigits(){return ($("contactNum").value||"").replace(/\D/g,"")}
 function openWhatsApp(){const n=contactDigits();if(n.length<10)return toast("আগে সঠিক নম্বর লিখুন স্যার");

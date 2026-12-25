@@ -14,7 +14,9 @@ voice companion home and a floating ghost assistant (inside the website only).
 - **Model selector** — OpenRouter Auto / Free / Gemini 2.5 Flash / Pro /
   DeepSeek V3 Free, plus a custom model ID field.
 - **Voice companion** — mic button (bottom center) uses the Web Speech API
-  (Bengali/English) where the browser supports it; spoken-reply (TTS) toggle.
+  (Bengali/English) where the browser supports it; spoken-reply (TTS) toggle, Male/Female voice preset buttons
+  (female prefers a female-named device voice, otherwise raises pitch;
+  the site can only use voices already on the device/browser).
 - **Home HUD** — particle sphere, greeting + live date/time, real local stats
   (model, key status, projects, files, chats), weather card (Open-Meteo,
   location with permission, Dhaka fallback), Screen / Memories / Language tiles,
