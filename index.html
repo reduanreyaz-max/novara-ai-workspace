@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NOVARA AI — Modular AI Workspace</title>
-<meta name="description" content="NOVARA AI — mobile Avatar Command HUD with real-time OpenRouter chat.">
+<title>NextGen AI — Modular AI Workspace</title>
+<meta name="description" content="NextGen AI — mobile Avatar Command HUD with real-time OpenRouter chat.">
 <meta name="theme-color" content="#020806">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="novara-version" content="20261225fix10-refhero">
+<meta name="novara-version" content="20261225fix11-nextgen">
 <link rel="icon" type="image/svg+xml" href="assets/nextgen-logo.svg">
 <link rel="apple-touch-icon" href="assets/nextgen-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -399,7 +399,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
 <header><div class="hbar">
   <div class="logo">
     <div class="logo-mark"><img id="brandLogo" src="assets/nextgen-logo.svg" alt="The Next Gen logo"></div>
-    <div><b>NOVARA <span>AI</span></b><small>COMMAND CENTER</small></div>
+    <div><b>NextGen <span>AI</span></b><small>COMMAND CENTER</small></div>
   </div>
   <div class="hsp"></div>
   <button class="iconbtn" onclick="go('history')" aria-label="Search history"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -410,7 +410,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
 <main class="wrap">
 <!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
-  <div class="hud-status"><span class="pill"><i></i><span id="sysPill">SYSTEM ACTIVE</span></span><span class="ver">NOVARA · V2</span></div>
+  <div class="hud-status"><span class="pill"><i></i><span id="sysPill">SYSTEM ACTIVE</span></span><span class="ver">NextGen · V2</span></div>
   <div class="card transcript" onclick="go('chat')" role="button" aria-label="Open chat">
     <h3>🎙️ TRANSCRIPT · শেষ কথা</h3>
     <div class="tline"><b>You</b><span id="transcriptYou">এখনো কিছু বলেননি — Mic চাপ দিয়ে বলুন স্যার 🌸</span></div>
@@ -448,7 +448,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
       <button class="chip" onclick="quickAsk('Analyze this: ')">▥ Analyze data</button>
     </div>
     <form class="askbar" onsubmit="return heroAsk(event)">
-      <input id="heroInput" placeholder="Ask NOVARA anything..." autocomplete="off">
+      <input id="heroInput" placeholder="Ask NextGen anything..." autocomplete="off">
       <button class="sendbtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
     </form>
     <div class="voicebar">
@@ -574,7 +574,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
       </div>
     </div>
   </div>
-  <footer>NOVARA AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix10-refhero · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix10-refhero যোগ করে খুলুন।</small></footer>
+  <footer>NextGen AI · Avatar Command<br>Real-time chat uses your own OpenRouter key, stored only in this browser. Projects, files &amp; history stay on this device.<br><small>Version 20261225fix11-nextgen · নতুন আপডেট না দেখলে লিংকের শেষে ?v=20261225fix11-nextgen যোগ করে খুলুন।</small></footer>
 </section>
 
 <!-- ============ CHAT ============ -->
@@ -727,7 +727,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
     </div></div>
 </section>
 <section class="view" id="view-connect">
-  <div class="vhead"><h2>Connect <span>Center</span></h2><p>আপনার অ্যাকাউন্টগুলো NOVARA-র সঙ্গে যুক্ত করার জায়গা। এখনো কোনোটাই connected নয় — ভুয়া status দেখানো হয় না।</p></div>
+  <div class="vhead"><h2>Connect <span>Center</span></h2><p>আপনার অ্যাকাউন্টগুলো NextGen-র সঙ্গে যুক্ত করার জায়গা। এখনো কোনোটাই connected নয় — ভুয়া status দেখানো হয় না।</p></div>
   <div class="notice">সতর্কতা: প্রতিটি সার্ভিসের জন্য official OAuth/backend ও আপনার অনুমোদন লাগবে। অনুমোদন ছাড়া কোনো মেসেজ পাঠানো, পোস্ট করা বা repo পরিবর্তন হবে না। Password/OTP কখনো এই পেজে চাওয়া হবে না।</div>
   <div class="card panel"><h3>📞 WhatsApp / Call — নিজে চাপ দিয়ে খুলুন</h3>
   <p class="psub"><b>সত্যি কথা:</b> এই ওয়েবসাইট নিজে থেকে কারো কাছে auto WhatsApp message পাঠাতে বা call করতে পারে না। নম্বর লিখে বাটনে চাপ দিলে শুধু WhatsApp/call app খুলবে, পাঠানো বা call করা আপনার হাতেই থাকবে।</p>
@@ -760,7 +760,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
 </div>
 </section>
 <section class="view" id="view-updates">
-  <div class="vhead"><h2>Updates &amp; <span>Modules</span></h2><p>NOVARA AI-এর নতুন সুবিধা আর আসন্ন মডিউল। যা চালু আছে তা সত্যি, যা আসেনি তা Coming Soon লেখা।</p></div>
+  <div class="vhead"><h2>Updates &amp; <span>Modules</span></h2><p>NextGen AI-এর নতুন সুবিধা আর আসন্ন মডিউল। যা চালু আছে তা সত্যি, যা আসেনি তা Coming Soon লেখা।</p></div>
   <div class="card panel"><h3>এখন চালু ✓</h3><p class="psub">Avatar Command HUD · OpenRouter real-time streaming chat (নিজের key) · Voice input ও spoken reply (browser support থাকলে) · Projects, files, editor, history, memories · Weather card · Ghost assistant (ওয়েবসাইটের ভিতরে)</p>
     <div class="rowbtns"><button class="btn sm" onclick="go('workspace')">Projects খুলুন</button><button class="btn ghost sm" onclick="go('connect')">Connect Center</button><button class="btn ghost sm" onclick="go('admin')">Admin dashboard</button></div></div>
   <div class="notice blue">সতর্কতা: এই ওয়েবসাইট আপনার ফোন বা TikTok নিয়ন্ত্রণ করতে পারে না। Ghost assistant শুধু এই ওয়েবসাইটের ভিতরেই সাহায্য করে।</div>
@@ -788,7 +788,7 @@ body.bw .charpick button.on,body.bw .themepick button.on{border-color:#000;box-s
 <div class="modal" id="authModal" onclick="if(event.target===this)closeAuth()">
   <div class="card sheet">
     <span class="badge demo">LOCAL DEMO ACCOUNT</span>
-    <h3 style="margin-top:12px" id="authTitle">Welcome to NOVARA AI</h3>
+    <h3 style="margin-top:12px" id="authTitle">Welcome to NextGen AI</h3>
     <p class="psub">Phase 1 sign-in is a <b>local demo profile</b> saved only in this browser — no password is sent anywhere, and no real account is created. Secure accounts with server sync arrive with the backend.</p>
     <div id="authForm">
       <div class="field"><label>NAME</label><input id="authName" placeholder="Your name"></div>
@@ -841,19 +841,19 @@ function seed(){return{
  user:{name:"Reduan",email:"",signedIn:false},
  model:"openrouter/auto",customModel:"",tts:false,voiceRate:.95,voicePitch:1.05,voiceName:"",voicePreset:"",character:"maroon",theme:"color",autosave:true,notif:false,lang:"bn",
  projects:[
-  {id:"p1",name:"NOVARA Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
+  {id:"p1",name:"NextGen Website",desc:"Premium AI workspace site",progress:72,updated:Date.now()-720000,thumb:""},
   {id:"p2",name:"Madrasa Website",desc:"Hamius Sunnah International Madrasa",progress:45,updated:Date.now()-86400000,thumb:"t2"},
  ],
  files:[
-  {id:"f1",projectId:"p1",name:"index.html",content:"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\">\n<title>NOVARA AI</title></head>\n<body>\n  <h1>আসসালামু আলাইকুম, NOVARA AI</h1>\n  <p>Modular AI Workspace — Phase 1</p>\n</body>\n</html>\n",updated:Date.now()-720000},
-  {id:"f2",projectId:"p1",name:"README.md",content:"# NOVARA AI\n\nModular AI Workspace.\n\n- Phase 1: chat UI, projects, files, history, settings (local)\n- Next: secure backend + Gemini / OpenRouter router\n",updated:Date.now()-3600000},
-  {id:"f3",projectId:"p1",name:"notes.txt",content:"NOVARA AI পরিকল্পনা\n১. Phase 1 ওয়েবসাইট লাইভ করা\n২. ব্যাকএন্ড + মডেল রাউটার\n৩. GitHub integration\n",updated:Date.now()-7200000},
+  {id:"f1",projectId:"p1",name:"index.html",content:"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\">\n<title>NextGen AI</title></head>\n<body>\n  <h1>আসসালামু আলাইকুম, NextGen AI</h1>\n  <p>Modular AI Workspace — Phase 1</p>\n</body>\n</html>\n",updated:Date.now()-720000},
+  {id:"f2",projectId:"p1",name:"README.md",content:"# NextGen AI\n\nModular AI Workspace.\n\n- Phase 1: chat UI, projects, files, history, settings (local)\n- Next: secure backend + Gemini / OpenRouter router\n",updated:Date.now()-3600000},
+  {id:"f3",projectId:"p1",name:"notes.txt",content:"NextGen AI পরিকল্পনা\n১. Phase 1 ওয়েবসাইট লাইভ করা\n২. ব্যাকএন্ড + মডেল রাউটার\n৩. GitHub integration\n",updated:Date.now()-7200000},
   {id:"f4",projectId:"p2",name:"divisions.md",content:"# বিভাগসমূহ\n\n- নূরানী বিভাগ\n- নাজেরা বিভাগ\n- হিফজ বিভাগ\n- কিতাব বিভাগ\n",updated:Date.now()-86400000},
  ],
  chats:[{id:"c1",title:"Welcome to Nova",model:"openrouter/auto",updated:Date.now()-120000,messages:[
-   {role:"ai",text:"আসসালামু আলাইকুম! আমি Nova — NOVARA AI-এর সহকারী। Settings-এ OpenRouter API key বসালেই আমি এখানে real-time উত্তর দেবো ইনশাআল্লাহ। প্রজেক্ট, ফাইল আর হিস্ট্রি এই ডিভাইসেই থাকে।",time:Date.now()-120000}]}],
+   {role:"ai",text:"আসসালামু আলাইকুম! আমি Nova — NextGen AI-এর সহকারী। Settings-এ OpenRouter API key বসালেই আমি এখানে real-time উত্তর দেবো ইনশাআল্লাহ। প্রজেক্ট, ফাইল আর হিস্ট্রি এই ডিভাইসেই থাকে।",time:Date.now()-120000}]}],
  memory:[{id:"m1",text:"ব্যবহারকারী বাংলায় কথা বলতে পছন্দ করেন।",time:Date.now()-86400000}],
- tasks:[{id:"t1",text:"NOVARA-তে মহিলা কণ্ঠ টেস্ট করা",done:false},{id:"t2",text:"আজকের ভিডিওর ভয়েস দেওয়া",done:false}],
+ tasks:[{id:"t1",text:"NextGen-তে মহিলা কণ্ঠ টেস্ট করা",done:false},{id:"t2",text:"আজকের ভিডিওর ভয়েস দেওয়া",done:false}],
  activeProject:"p1",activeFile:"f1",activeChat:"c1"
 }}
 let S;
@@ -977,9 +977,9 @@ async function pushMsg(text){
  try{
   const history=c.messages.slice(0,-1).slice(-20).map(m=>({role:m.role==="ai"?"assistant":"user",content:m.text}));
   const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",signal:streamAbort.signal,
-   headers:{"Authorization":"Bearer "+getKey(),"Content-Type":"application/json","HTTP-Referer":location.origin,"X-Title":"NOVARA AI"},
+   headers:{"Authorization":"Bearer "+getKey(),"Content-Type":"application/json","HTTP-Referer":location.origin,"X-Title":"NextGen AI"},
    body:JSON.stringify({model:activeModelId(),stream:true,messages:[
-    {role:"system",content:"You are Nova, assistant of NOVARA AI. Speak sweetly (মিষ্টি মিষ্টি কথা), warmly and respectfully, mainly in Bengali unless user uses another language. Use Islamic greeting আসসালামু আলাইকুম only on first message or when greeted, and words like ইনশাআল্লাহ, আলহামদুলিল্লাহ, মাশাআল্লাহ naturally when appropriate, never নমস্কার. Answer the actual need first, briefly and clearly, one step at a time for mobile users. Never fake results, payments, connections or capabilities."},
+    {role:"system",content:"You are Nova, assistant of NextGen AI. Speak sweetly (মিষ্টি মিষ্টি কথা), warmly and respectfully, mainly in Bengali unless user uses another language. Use Islamic greeting আসসালামু আলাইকুম only on first message or when greeted, and words like ইনশাআল্লাহ, আলহামদুলিল্লাহ, মাশাআল্লাহ naturally when appropriate, never নমস্কার. Answer the actual need first, briefly and clearly, one step at a time for mobile users. Never fake results, payments, connections or capabilities."},
     ...history]})});
   if(!res.ok){let detail="";try{const j=await res.json();detail=j?.error?.message||""}catch(e){}
    throw new Error(res.status===401?"API key ঠিক নেই (401)। Settings-এ key যাচাই করুন।":
@@ -1226,13 +1226,13 @@ function toggleNotif(){S.notif=!S.notif;save();renderSettings();
  toast(S.notif?"Preference saved — push arrives with backend":"Notifications preference off")}
 function exportData(){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
- a.download="novara-ai-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup downloaded")}
+ a.download="nextgen-ai-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup downloaded")}
 function importData(e){const file=e.target.files[0];e.target.value="";if(!file)return;
  file.text().then(t=>{const data=JSON.parse(t);
   if(!data||!Array.isArray(data.projects)||!Array.isArray(data.chats))throw new Error("bad");
   S=Object.assign(seed(),data);save();renderAll();toast("Backup imported")})
- .catch(()=>toast("That file is not a valid NOVARA backup"))}
-function resetData(){if(!confirm("Erase ALL NOVARA AI data from this device? This cannot be undone."))return;
+ .catch(()=>toast("That file is not a valid NextGen backup"))}
+function resetData(){if(!confirm("Erase ALL NextGen AI data from this device? This cannot be undone."))return;
  localStorage.removeItem("novara_v1");try{localStorage.removeItem(KEY_LS)}catch(e){}S=seed();save();renderAll();
  const f=activeFile();$("code").value=f?f.content:"";updateLines();toast("Local data erased — fresh workspace ready")}
 

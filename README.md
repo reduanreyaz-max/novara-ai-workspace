@@ -1,4 +1,4 @@
-# NOVARA AI — Avatar Command
+# NextGen AI — Avatar Command
 
 Premium mobile-first AI workspace: neon green/cyan HUD, particle avatar core,
 voice companion home and a floating ghost assistant (inside the website only).
@@ -53,6 +53,6 @@ GitHub Pages from `main` branch root.
 ## App icon / logo (for APK build)
 The Next Gen eye logo is embedded in this repo — no separate logo needed at APK build time:
 - `assets/nextgen-logo.svg` — favicon, apple-touch-icon and PWA manifest icon
-- `assets.js` — `window.NOVARA_ASSETS.logo` (512px WebP data URI of the original gold hub logo) used in the header, plus the three selectable Nova characters
+- `assets.js` — `window.NextGen_ASSETS.logo` (512px WebP data URI of the original gold hub logo) used in the header, plus the three selectable Nova characters
 - `manifest.webmanifest` — PWA name/icons/theme for WebView/TWA wrapping
 Developer: use `assets/nextgen-logo.svg` (or the logo data URI in `assets.js`) as the launcher icon source.
